@@ -4,11 +4,11 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Antigravity *(Bench Testing Oversight & Review)*  
 **Priority:** HIGH  
-**Status:** BLOCKED  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (locked only after Antigravity approves `CLAUDE/TASK-001` & `TASK-003`)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` & `TASK-003` from the same run)*  
 **Dependencies:**  
-- **Development:** Hackathon Day 1 + `CLAUDE/TASK-003` (`COMPLETED`) *(does **NOT** wait on hardware purchase — builds pluggable drivers + `SimulatedSensorDriver` + host tests first!)*  
+- **Development:** `CLAUDE/TASK-003` *(same run — do **NOT** wait for hardware purchase or Day 1 gate; build pluggable drivers + `SimulatedSensorDriver` + host unit tests immediately)*  
 - **Integration:** Local Hardware Purchase Confirmed + Physical Bench Validation (`docs/02`) + `REPLIT/TASK-002` (`Reserved VM` URL)  
 - **Deployment:** Venue 2.4 GHz Hotspot Soak Test (Day 13)  
 **Expected Deliverables:** PlatformIO/Arduino ESP32 firmware with `IFillSensor`/`IWeightSensor` abstraction, pluggable drivers (`VL53L0X`, `HC-SR04`, `VL53L1X`, `HX711`, `SimulatedSensorDriver`), `config.h`, dual-core FreeRTOS, 20-entry ring buffer, host unit tests, and bench calibration guide  
@@ -41,8 +41,7 @@ This task executes Days 3–4 of the 14-day roadmap **only after** hardware is p
 - Zero real secrets committed to Git.
 
 ## 5. Constraints
-- **DO NOT START** while `BLOCKED` (**zero `.ino`/`.cpp` firmware before Hackathon Day 1 and hardware purchase confirmation**).
-- Work on branch `claude/task-007-esp32-firmware`.
+- Proceed directly in the same continuous run (single branch e.g. `claude/full-build-v1` or `claude/task-007-esp32-firmware`) using `SimulatedSensorDriver` and host tests — do **NOT** wait for hardware purchase.
 - **Honesty rule:** Never claim physical hardware tests passed until flashed and verified on the actual ESP32 + sensors + demo bin!
 
 ## 6. Execution Guidance

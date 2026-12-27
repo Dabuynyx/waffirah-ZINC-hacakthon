@@ -1,5 +1,10 @@
 # WAFFIRHA — Master Agent Execution Schedule (14-Day Operating Plan)
 
+> [!IMPORTANT]
+> **OVERRIDE (2026-12-27) — 1-DAY SINGLE-AGENT FULL-BUILD MODE ACTIVE:**  
+> This 14-day multi-agent schedule is **superseded** for software implementation. **Claude is authorized to execute ALL of `CLAUDE/TASK-001` through `CLAUDE/TASK-009` continuously end-to-end in a single day / single session** without stopping between tasks, without waiting for Antigravity milestone gates, without waiting for Day 1–14 calendar dates, without waiting for Replit (`REPLIT/TASK-001`–`004`), and without waiting for physical hardware (`TASK-007` uses `SimulatedSensorDriver` + host unit tests).  
+> Keep this document only as reference for optional post-build Replit hosting, physical bench testing, and real-user phone testing.
+
 **Repository:** https://github.com/Dabuynyx/waffirha (`main`)  
 **Authority:** Antigravity (Chief Architect, Project Manager & Final QA Authority)  
 **Agents & Allocation:**  

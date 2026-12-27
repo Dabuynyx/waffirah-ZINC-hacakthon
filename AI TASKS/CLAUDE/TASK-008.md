@@ -4,11 +4,11 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Replit *(Live Preview, Visual/Mobile Polish & Independent UX Review)*  
 **Priority:** CRITICAL  
-**Status:** BLOCKED  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (locked only after Antigravity approves `CLAUDE/TASK-001`)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run)*  
 **Dependencies:**  
-- **Development:** `CLAUDE/TASK-005` (`COMPLETED`) *(builds against mocked routing response until `CLAUDE/TASK-006` merges)*  
+- **Development:** `CLAUDE/TASK-005` + `CLAUDE/TASK-006` *(same run — do **NOT** wait for external approval or Replit preview)*  
 - **Integration:** `CLAUDE/TASK-006` (`COMPLETED`) + `REPLIT/TASK-002` (`Reserved VM` live preview)  
 - **Deployment:** `REPLIT/TASK-003` (`COMPLETED` UI polish)  
 **Expected Deliverables:** Functional React/Vite/Tailwind frontend covering Manager Dashboard, Leaflet Amman map, cookie-auth `EventSource` SSE client + 5 s poll fallback, CSRF header on all mutations, Fixed-vs-Optimized route/ROI views, Admin panel, and `/driver` Mobile PWA core workflows  
@@ -43,9 +43,8 @@ Consolidating core UI logic, state management, SSE cookie auth, Leaflet GeoJSON 
 - Never silently freeze a disconnected `BIN-01` as live green; never overwrite `BIN-01` hardware reading on driver pickup confirm.
 
 ## 5. Constraints
-- **DO NOT START** while `BLOCKED` (**zero production code before Hackathon Day 1**).
-- Work on branch `claude/task-008-frontend-core`.
-- Do **not** alter backend API contracts or cookie SSE auth without Antigravity approval.
+- Proceed directly after `TASK-005`/`006` in the same continuous run (single branch e.g. `claude/full-build-v1` or `claude/task-008-frontend-core`).
+- Keep backend API contracts and cookie SSE auth consistent with `specs/openapi-v1.yaml`.
 - Keep styling clean and modular so Replit (`REPLIT/TASK-003`) can iterate visually without rewriting data hooks.
 
 ## 6. Execution Guidance

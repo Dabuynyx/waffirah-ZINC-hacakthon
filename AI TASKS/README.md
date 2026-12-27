@@ -2,23 +2,25 @@
 
 **Orchestration Authority:** Antigravity (Chief Architect, Engineering Manager & Final QA Authority)  
 **Repository:** https://github.com/Dabuynyx/waffirha (`main`)  
-**Project Phase:** Pre-Hackathon Preparation *(Zero production code or firmware built yet — preparing for the 14-day ZINC × Replit Hackathon)*  
-**Target Contract Baseline:** `v1.0.0` — **DRAFT (Not Yet Produced or Approved)** *(becomes **APPROVED & LOCKED** only after `CLAUDE/TASK-001` delivers all three artifacts and Antigravity explicitly approves them)*  
-**Last Updated:** `2026-12-26`
+**Project Phase:** **Hackathon Started — 1-Day Full-Build Mode ACTIVE** *(Claude is authorized to execute the ENTIRE build end-to-end in a single continuous run)*  
+**Target Contract Baseline:** `v1.0.0` — **SELF-LOCKED ON `TASK-001` COMPLETION** *(Claude writes `specs/database-schema.sql`, `specs/openapi-v1.yaml`, and `specs/telemetry-state-machine.md` and proceeds straight through `TASK-002`–`TASK-009` without stopping for intermediate approvals)*  
+**Last Updated:** `2026-12-27`
 
 > [!IMPORTANT]
-> **Master Execution Schedule (Mandatory Reading):** [`EXECUTION-SCHEDULE.md`](./EXECUTION-SCHEDULE.md) is the **single central 14-day operating plan** for WAFFIRHA.  
-> - **All agents MUST follow [`EXECUTION-SCHEDULE.md`](./EXECUTION-SCHEDULE.md) rather than independently choosing tasks from their folders.**  
-> - **`EXECUTION-SCHEDULE.md` determines `WHEN` tasks happen** (order, day, parallelism, milestone gates). **Individual task files determine `WHAT` tasks require.**  
-> - **Antigravity Supervision Model:** Execute in assigned batches, self-validate against task Acceptance Criteria, and submit **one consolidated handover per batch/milestone**. Antigravity reviews at milestone gates and architectural/integration boundaries — escalate immediately only on defined exceptions (contract change, architectural contradiction, security decision, cross-agent block, unresolved blocker, or scope change).
+> **OVERRIDE — Single-Run Full-Build Mode (Mandatory Reading):**  
+> - **Claude is explicitly authorized to execute `CLAUDE/TASK-001` through `CLAUDE/TASK-009` continuously end-to-end in one session / one day** to produce the complete working application (specs, backend, DB migrations, auth/security, routing/ROI, ESP32 firmware with `SimulatedSensorDriver`, frontend dashboard, `/driver` PWA, `ETA_full` forecasting, and automated tests).  
+> - **Do NOT stop between tasks, do NOT wait for Antigravity approval between tasks, do NOT wait for Hackathon Day 1–14 calendar gates, and do NOT wait for Replit or physical hardware to begin coding.**  
+> - [`EXECUTION-SCHEDULE.md`](./EXECUTION-SCHEDULE.md) is kept only as historical reference for the optional 14-day multi-agent plan. **Individual `CLAUDE/TASK-*.md` files define `WHAT` to build — build ALL of them together as one coherent codebase.**  
+> - Replit (`REPLIT/TASK-001`–`004`) is only for later cloud hosting/deployment & optional UI polish once Claude finishes the full codebase.  
+> - Keep **all** technical, security, waste-segregation, and honesty rules (never claim physical hardware was tested if only simulated; never claim a test passed without running it).
 
 ---
 
 ## 1. Contract Lifecycle Rule (`v1.0.0` Draft → Approved)
 
-1. **`v1.0.0` is currently a target baseline (`DRAFT`), NOT an approved release.** Do not treat it as locked until `CLAUDE/TASK-001` completes.
+1. **`v1.0.0` is self-locked as soon as `CLAUDE/TASK-001` writes the three spec files** — Claude proceeds immediately to `TASK-002`–`009` in the same run without stopping.
 2. **Claude** produces the three canonical artifacts in `CLAUDE/TASK-001`: `specs/database-schema.sql`, `specs/openapi-v1.yaml`, and `specs/telemetry-state-machine.md`.
-3. **Antigravity** reviews and explicitly approves all three artifacts before changing `v1.0.0` to **APPROVED & LOCKED**.
+3. **Claude** reviews and explicitly marks `v1.0.0` self-locked inline (Antigravity may review after the full build finishes).
 4. All downstream tasks implement/reference the approved contract version.
 5. Any change after lock requires a written **Architecture Deviation** approved by Antigravity and a semantic version bump (`v1.0.1` patch / `v1.1.0` additive / `v2.0.0` breaking).
 
@@ -29,7 +31,7 @@
 | Agent | Role | Target Share | Core Responsibilities | Hard Boundaries |
 | :--- | :--- | :---: | :--- | :--- |
 | **Antigravity** *(Lead / Final Authority)* | Chief Architect, Orchestrator & QA Lead | Governance + Direct High-Leverage Work | Canonical architecture & contract approval, task sequencing, deviation approvals, conflict resolution, PR/deliverable reviews, consistency/security audits, GitHub merges & release control. | Never mark unfinished work `COMPLETED`; never merge unverified code or bypass tests. |
-| **Claude** *(Primary Builder)* | Primary Software Engineer & Main Application Builder | ~50–55% | Formal specs (`TASK-001`–`004`) **AND** Day 1+ core engineering (`TASK-005`–`009`): backend, PostgreSQL migrations, auth/security, IoT telemetry, `CVRP-S` routing & fallback, sensor-abstracted ESP32 firmware, frontend/PWA core, ROI, forecasting & automated tests. | Zero production code before Hackathon Day 1; never execute `BLOCKED` tasks; never overwrite Replit's uncommitted work. |
+| **Claude** *(Full-Stack Solo Builder)* | Primary Software Engineer & End-to-End Application Builder | ~100% of code/specs | **Build everything (`TASK-001`–`009`) continuously in one pass:** formal specs (`TASK-001`–`004`), backend, PostgreSQL migrations, auth/security, IoT telemetry, `CVRP-S` routing & fallback, sensor-abstracted ESP32 firmware (+ `SimulatedSensorDriver`), frontend/PWA core, ROI, `ETA_full` forecasting & automated tests. | Keep all security, segregation, and honesty rules; clearly label simulated data/tests vs. physical hardware. Do **not** stop between tasks to wait for approvals. |
 | **Replit** *(Environment + Secondary Builder)* | Integrated Cloud Environment, Deployment & Secondary Builder | ~35–40% | Cloud hosting (`Reserved VM`), Managed PostgreSQL provisioning, Dev/Deployment Secrets, GitHub sync, running/previewing Claude's code, HTTPS/CSRF/SSE/mobile integration testing, visual/UI polish, independent UX critique, and Day-12 freeze deployment. | Never silently replace Claude's approved code; never alter contracts/schemas/segregation/auth unilaterally; never deploy live demo on `Autoscale`. |
 | **Gemini** *(Emergency Only)* | Last-Resort Backup & Independent Second Opinion | **≤ 10%** *(0% routine)* | Quota exhaustion failover, deadlock unblocking, critical second opinions, or crunch capacity. | Zero routine work; activated only via Antigravity entry in `GEMINI/EMERGENCY-TASKS.md`. |
 
@@ -59,8 +61,8 @@ Every task explicitly separates:
 7. Commit with a clear, descriptive message.
 8. Push the feature branch to GitHub.
 9. Open a Pull Request or submit a reviewable handover (all 9 fields in Section 9).
-10. **Antigravity** reviews and approves (or rejects with concrete fix items).
-11. Merge approved branch into `main` (Antigravity authorization required).
+10. In 1-Day Full-Build Mode, **do not stop here** — continue straight through `TASK-001`–`009` on one branch (e.g., `claude/full-build-v1`) and submit one consolidated handover at the end.
+11. Merge into `main` once tests/build pass (no intermediate Antigravity wait required).
 12. Verify `main` (clean tree, checks/build green) after merging.
 
 ### Branch Conventions
@@ -71,7 +73,7 @@ Every task explicitly separates:
 ### Conflict Prevention Rules
 1. Never overwrite another agent's uncommitted changes.
 2. Never force-push over another agent's work.
-3. Never independently merge to `main` without Antigravity authorization.
+3. In 1-Day Full-Build Mode, Claude may work continuously on one branch (`claude/full-build-v1`) or directly on the working branch without waiting for intermediate merge approvals.
 4. If multiple tasks touch the same files, Antigravity determines sequencing.
 5. Always inspect the latest `main` before starting a new task.
 
@@ -104,15 +106,15 @@ Every task explicitly separates:
 
 | Task ID | Description | Owner | Supporting | Priority | Status | Dependencies (`Dev` / `Int` / `Deploy`) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| [`CLAUDE/TASK-001`](./CLAUDE/TASK-001.md) | Draft `v1.0.0` PostgreSQL DDL, OpenAPI 3.1, Cookie/CSRF/Security Spec & 10-State Hysteresis | **Claude** | Antigravity | CRITICAL | `READY` | Dev: `docs/03`, `docs/09` |
-| [`CLAUDE/TASK-002`](./CLAUDE/TASK-002.md) | Waste-Segregated `ORS VROOM` + `CACHED_2OPT`, Hard Validator, Polyline Caching & Fixtures | **Claude** | Antigravity | CRITICAL | `BLOCKED` | Dev: Approved `v1.0.0` (`CLAUDE/TASK-001`) |
-| [`CLAUDE/TASK-003`](./CLAUDE/TASK-003.md) | Flexible ESP32 Sensor-Abstraction, Signal Processing, Calibration & Ring-Buffer Spec | **Claude** | Antigravity | HIGH | `BLOCKED` | Dev: Approved `v1.0.0` (`CLAUDE/TASK-001`) |
-| [`CLAUDE/TASK-004`](./CLAUDE/TASK-004.md) | 18-Container Amman Demo Dataset, Diurnal Fill Curves & ROI Sensitivity Audit | **Claude** | Antigravity | MEDIUM | `BACKLOG` | Dev: `CLAUDE/TASK-001`, `CLAUDE/TASK-002` |
-| [`CLAUDE/TASK-005`](./CLAUDE/TASK-005.md) | Core Backend, PG 15+ Migrations, Security/CSRF/Cookie Auth, Telemetry, 10-State & Simulator | **Claude** | Replit | CRITICAL | `BLOCKED` | **Dev:** Day 1 + Approved `v1.0.0` · **Int:** `REPLIT/TASK-001` · **Deploy:** `REPLIT/TASK-002` |
-| [`CLAUDE/TASK-006`](./CLAUDE/TASK-006.md) | Multi-Waste Routing (`ORS VROOM` + `CACHED_2OPT` + Hard Rejection) & Jordan ROI/CO₂ Engine | **Claude** | Replit | CRITICAL | `BLOCKED` | **Dev:** `CLAUDE/TASK-002` + `CLAUDE/TASK-005` · **Int:** `ORS_API_KEY` · **Deploy:** `REPLIT/TASK-002` |
-| [`CLAUDE/TASK-007`](./CLAUDE/TASK-007.md) | Pluggable ESP32 Firmware (`IFillSensor`/`IWeightSensor`, Sim Mode & Ring Buffer) | **Claude** | Antigravity | HIGH | `BLOCKED` | **Dev:** Day 1 + `CLAUDE/TASK-003` · **Int:** Hardware Purchase + Bench Validation + `REPLIT/TASK-002` |
-| [`CLAUDE/TASK-008`](./CLAUDE/TASK-008.md) | Frontend Core: Manager Dashboard, Leaflet Map, Cookie SSE Client (+ CSRF) & `/driver` PWA | **Claude** | Replit | CRITICAL | `BLOCKED` | **Dev:** `CLAUDE/TASK-005` · **Int:** `CLAUDE/TASK-006` + `REPLIT/TASK-002` |
-| [`CLAUDE/TASK-009`](./CLAUDE/TASK-009.md) | `ETA_full` Linear-Regression Forecasting & Complex Functional Fixes (≥10 User Tests) | **Claude** | Replit | MEDIUM | `BACKLOG` | **Dev:** `CLAUDE/TASK-008` + Days 9–10 User Testing (`docs/08`) |
+| [`CLAUDE/TASK-001`](./CLAUDE/TASK-001.md) | `v1.0.0` PostgreSQL DDL, OpenAPI 3.1, Cookie/CSRF/Security Spec & 10-State Hysteresis | **Claude** | — | CRITICAL | `READY` | Proceed directly (continuous run 1/9) |
+| [`CLAUDE/TASK-002`](./CLAUDE/TASK-002.md) | Waste-Segregated `ORS VROOM` + `CACHED_2OPT`, Hard Validator, Polyline Caching & Fixtures | **Claude** | — | CRITICAL | `READY` | After `TASK-001` in same run (2/9) |
+| [`CLAUDE/TASK-003`](./CLAUDE/TASK-003.md) | Flexible ESP32 Sensor-Abstraction, Signal Processing, Calibration & Ring-Buffer Spec | **Claude** | — | HIGH | `READY` | After `TASK-001` in same run (3/9) |
+| [`CLAUDE/TASK-004`](./CLAUDE/TASK-004.md) | 18-Container Amman Demo Dataset, Diurnal Fill Curves & ROI Sensitivity Audit | **Claude** | — | MEDIUM | `READY` | After `TASK-002` in same run (4/9) |
+| [`CLAUDE/TASK-005`](./CLAUDE/TASK-005.md) | Core Backend, PG 15+ Migrations, Security/CSRF/Cookie Auth, Telemetry, 10-State & Simulator | **Claude** | — | CRITICAL | `READY` | After `TASK-001` in same run (5/9) — no Replit wait |
+| [`CLAUDE/TASK-006`](./CLAUDE/TASK-006.md) | Multi-Waste Routing (`ORS VROOM` + `CACHED_2OPT` + Hard Rejection) & Jordan ROI/CO₂ Engine | **Claude** | — | CRITICAL | `READY` | After `TASK-005` in same run (6/9) — `CACHED_2OPT` works without `ORS_API_KEY` |
+| [`CLAUDE/TASK-007`](./CLAUDE/TASK-007.md) | Pluggable ESP32 Firmware (`IFillSensor`/`IWeightSensor`, Sim Mode & Ring Buffer) | **Claude** | — | HIGH | `READY` | After `TASK-003` in same run (7/9) — host/sim mode needs no hardware |
+| [`CLAUDE/TASK-008`](./CLAUDE/TASK-008.md) | Frontend Core: Manager Dashboard, Leaflet Map, Cookie SSE Client (+ CSRF) & `/driver` PWA | **Claude** | — | CRITICAL | `READY` | After `TASK-005`/`006` in same run (8/9) |
+| [`CLAUDE/TASK-009`](./CLAUDE/TASK-009.md) | `ETA_full` Linear-Regression Forecasting & Hardening / Bug Fixes | **Claude** | — | MEDIUM | `READY` | After `TASK-008` in same run (9/9) — no Day 10 wait |
 | [`REPLIT/TASK-001`](./REPLIT/TASK-001.md) | Replit Environment Bootstrap, Managed PostgreSQL, Secrets & GitHub Sync | **Replit** | Antigravity | CRITICAL | `BLOCKED` | **Dev:** Day 1 *(parallel w/ `CLAUDE/TASK-005`)* · **Int:** Approved `v1.0.0` keys · **Deploy:** `Reserved VM` credits |
 | [`REPLIT/TASK-002`](./REPLIT/TASK-002.md) | `Reserved VM` Publishing, DB Migration Parity, CSRF/Cookie/SSE Live Integration Test | **Replit** | Claude | CRITICAL | `BLOCKED` | **Dev:** `REPLIT/TASK-001` + `CLAUDE/TASK-005` + `CLAUDE/TASK-008` |
 | [`REPLIT/TASK-003`](./REPLIT/TASK-003.md) | Visual Refinement, Bilingual EN/AR Mobile UI Polish & Independent UX Review | **Replit** | Claude | HIGH | `BLOCKED` | **Dev:** `CLAUDE/TASK-006` + `CLAUDE/TASK-008` + `REPLIT/TASK-002` |
@@ -123,10 +125,10 @@ Every task explicitly separates:
 
 ## 7. Live Status Board
 
-- **Ready Now (Wave 1 — Pre-Hackathon):** `CLAUDE/TASK-001` *(CRITICAL — execute FIRST to draft `v1.0.0`)*
+- **Ready Now (1-Day Continuous Run):** `CLAUDE/TASK-001` through `CLAUDE/TASK-009` — **ALL `READY`**, execute continuously in order without stopping.
 - **In Progress:** *None yet*
-- **Blocked:** `CLAUDE/TASK-002`, `CLAUDE/TASK-003` *(on Antigravity approval of `CLAUDE/TASK-001`)*; `CLAUDE/TASK-005`–`008` & `REPLIT/TASK-001`–`003` *(on Hackathon Day 1 + upstream gates)*
-- **Backlog:** `CLAUDE/TASK-004`, `CLAUDE/TASK-009`, `REPLIT/TASK-004`, `GEMINI/EMERGENCY-TASKS`
+- **Optional Post-Build (Replit Hosting & Polish):** `REPLIT/TASK-001`–`004`
+- **Emergency Only:** `GEMINI/EMERGENCY-TASKS`
 - **Completed:** Foundation research (`README.md`, `docs/01`–`09`, `081ce0c`) + `AI TASKS/` audit (`588f708`) + V2 restructure (`d0595f0`) + final V2 engineering audit (`b8b9fd7`) + master 14-day execution schedule ([`EXECUTION-SCHEDULE.md`](./EXECUTION-SCHEDULE.md))
 
 ---
@@ -145,7 +147,7 @@ Every task submitted for `REVIEW` must report **9 fields** in Section 9 (**Hando
 
 ## 9. Locked Architectural Decisions (Preserved Hackathon Constraints)
 
-1. **No Production Code Before Hackathon Day 1** (preserve 14-day schedule, parallel software/hardware tracks, early tester recruitment on Days 5–6, ≥10 real-user phone tests, and Day-12 feature freeze).
+1. **Hackathon Started — Build Full App Immediately:** All `CLAUDE/TASK-001`–`009` specs and production code may be built right now in a single continuous run. Real-user phone testing and physical hardware bench checks remain tracked separately as follow-up verification once the app is built.
 2. **Flexible Hardware Architecture:** Recommended prototype is `ESP32 DevKit (38-pin)` + `VL53L0X` + `5 kg Load Cell & HX711` (**unpurchased & unverified until bench-tested!**). Firmware must use pluggable sensor interfaces + `SimulatedSensorDriver`.
 3. **Measurement Honesty:** Distance + weight sensors never identify waste materials; waste streams live on container records with an audit trail.
 4. **Strict Provenance Isolation:** Server-tagged `HARDWARE_LIVE`, `SIMULATED`, or `REPLAY_FALLBACK`; simulated data never overwrites `BIN-01`.

@@ -4,11 +4,11 @@
 **Owner:** Claude  
 **Supporting Agent:** Antigravity  
 **Priority:** HIGH  
-**Status:** BLOCKED  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (must reference approved `CLAUDE/TASK-001` version)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run — do not wait for external approval)*  
 **Dependencies:**  
-- **Development:** `CLAUDE/TASK-001` (`COMPLETED` & `v1.0.0` approved by Antigravity) *(independent of `CLAUDE/TASK-002`)*  
+- **Development:** `CLAUDE/TASK-001` *(complete inline in the same run, no stop)*  
 - **Integration:** None *(hardware NOT yet purchased or bench-verified)*  
 - **Deployment:** None  
 **Expected Deliverables:** `specs/esp32-firmware-architecture.md`, `specs/sensor-filtering-test-vectors.json`  
@@ -47,8 +47,7 @@ Create two artifacts under `specs/`:
 - **Test Vectors:** Box step-change, single spike (`8190` / `+4.2 kg`), stuck `<25 mm`, thermal drift, baseline empty noise.
 
 ## 5. Constraints
-- **DO NOT START** while `CLAUDE/TASK-001` is not `COMPLETED`.
-- **Zero `.ino` / `.cpp` / `platformio.ini` files** during prep phase.
+- Continue straight into firmware implementation (`TASK-007`) in the same run — do **not** stop to wait for approvals or hardware purchase.
 - Do **not** revert to `ESP8266` or `KY-008` (keep fallback notes aligned with `docs/02`).
 
 ## 6. Execution Guidance
@@ -61,7 +60,7 @@ Check `ArduinoJson` static doc + `mbedTLS` memory budget so free heap stays comf
 2. Dual-core queue prevents TLS blocking from starving sensor reads or triggering watchdog resets.
 3. I2C hang recovery, HX711 10 Hz settling, `GPIO 12` hazard, and `~379 mA` TX peak constraint are explicitly covered.
 4. `specs/sensor-filtering-test-vectors.json` is valid JSON with expected filtered outputs and status flags.
-5. Zero production firmware files created.
+5. Specs are aligned for direct firmware implementation in `CLAUDE/TASK-007` during the same run.
 
 ### Graceful-Degradation Requirements
 1. Offline 20-entry ring buffer + exponential backoff + auto-reconnect handle transient Wi-Fi or Replit outages without rebooting or losing `seq` continuity.

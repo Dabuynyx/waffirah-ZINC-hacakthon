@@ -6,7 +6,7 @@
 **Priority:** CRITICAL  
 **Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (Not Yet Approved; locked only after Antigravity approves all 3 deliverables)**  
+**Contract Version:** Target Baseline `v1.0.0` — **Self-locked upon completing `TASK-001` (proceed directly to `TASK-002`–`009` in the same run)**  
 **Dependencies:**  
 - **Development:** `docs/03-system-architecture-and-iot-protocol.md`, `docs/09-security-and-reliability.md`  
 - **Integration:** None  
@@ -51,7 +51,7 @@ Create three specification artifacts under `specs/`:
   - Transition table, enter/exit hysteresis (e.g., enter `HIGH_FILL` ≥75%, exit ≤68%; `N=3` consecutive readings for `POSSIBLE_OVERFLOW`; ≥15 s route-recalc cooldown), clean-reboot `seq` reset (`uptime_s < last_uptime_s`), and ≥10 JSON test vectors (explicitly proving high-fill/low-weight cardboard = `HIGH_FILL`, NOT a sensor fault!).
 
 ## 5. Constraints
-- Zero production application code, Drizzle TS migrations, or package installs.
+- Note: In **1-Day Full-Build Mode**, proceed straight into implementing `TASK-002`–`TASK-009` immediately after writing these 3 spec files — do **not** stop here.
 - Sensors **never** identify waste materials—streams live on `containers` with audited changes.
 - Compatible with **Replit Managed PostgreSQL** (no unsupported exotic extensions like PostGIS).
 - Preserve all locked architectural decisions in `AI TASKS/README.md` §6.
@@ -66,7 +66,7 @@ Use consistent `snake_case` across SQL and JSON payloads for zero translation dr
 2. `sessions` table, cookie auth (`HttpOnly; Secure; SameSite=Lax`), expiry/revocation rules, public `VIEWER` SSE scoping, and zero query-param tokens are fully specified.
 3. `vehicles.compartment_mode` (`SINGLE_STREAM` default) and `vehicle_compartments` (`is_physically_separated_verified`) are modeled with `CHECK` constraints.
 4. `specs/telemetry-state-machine.md` includes hysteresis thresholds, reboot-safe `seq` logic, and ≥10 hand-traceable JSON test vectors (including cardboard high-fill/low-weight ≠ fault).
-5. Zero production code or installed dependencies added.
+5. All 3 specs are consistent and ready for immediate downstream implementation in the same run.
 
 ### Graceful-Degradation Requirements
 1. SSE spec explicitly defines `auth_expired` close handling, browser `EventSource` auto-reconnect, and 5 s `GET /api/v1/snapshot` polling fallback semantics.

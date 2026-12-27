@@ -4,11 +4,11 @@
 **Owner:** Claude  
 **Supporting Agent:** Antigravity  
 **Priority:** CRITICAL  
-**Status:** BLOCKED  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (must reference approved `CLAUDE/TASK-001` version)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run — do not wait for external approval)*  
 **Dependencies:**  
-- **Development:** `CLAUDE/TASK-001` (`COMPLETED` & `v1.0.0` approved by Antigravity)  
+- **Development:** `CLAUDE/TASK-001` *(complete inline in the same run, no stop)*  
 - **Integration:** None  
 - **Deployment:** None  
 **Expected Deliverables:** `specs/routing-cvrp-fallback.md`, `specs/polyline-caching-strategy.md`, `specs/routing-test-fixtures.json`  
@@ -51,8 +51,7 @@ Create three artifacts under `specs/`:
   8. **Verified multi-compartment pass + per-compartment overflow reject:** 2-compartment verified vehicle passes when within each compartment's limit, rejects when one compartment exceeds its slice even if total truck space remains!
 
 ## 5. Constraints
-- **DO NOT START** while `CLAUDE/TASK-001` is not `COMPLETED`.
-- Do **not** write TypeScript/Python implementation code inside this spec task (implemented in `CLAUDE/TASK-006` once `TASK-002` is approved and Day 1 begins).
+- Continue straight into implementation (`TASK-005`/`TASK-006`) after writing these 3 specs — do **not** stop to wait for approvals.
 - Do **not** use Haversine straight-line distance for routing or savings math.
 - Match `docs/05` ROI formulas (`0.900 JOD/L` default diesel, `2.68 kg CO₂e/L`, vehicle-class fuel burn, separate `idle_pto_l_per_stop`).
 
@@ -66,7 +65,7 @@ Keep the post-solve validator spec language-agnostic and crystal clear (pure pre
 2. VROOM's native MCVRP/incompatibility limitation is explicitly addressed via pre-solve partitioning + shared `validateRouteCompatibility()` hard rejection (never flag-only).
 3. Integer scaling prevents fractional demo weight truncation.
 4. `specs/routing-test-fixtures.json` is valid JSON covering all 8 required scenarios including all 3 rejection traps.
-5. Zero production implementation code added.
+5. Specs are aligned for direct implementation in `CLAUDE/TASK-006` during the same run.
 
 ### Graceful-Degradation Requirements
 1. `specs/polyline-caching-strategy.md` proves offline `CACHED_2OPT` stitches real cached Amman road polylines within ORS free-tier quotas, and explicitly marks any uncached leg as `DEGRADED_GEOMETRY` rather than disguising straight lines as road routes.

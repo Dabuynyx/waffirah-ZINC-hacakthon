@@ -4,11 +4,11 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Replit *(UI Polish & Post-Fix Live Verification)*  
 **Priority:** MEDIUM  
-**Status:** BACKLOG  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (uses approved contract version)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run)*  
 **Dependencies:**  
-- **Development:** `CLAUDE/TASK-008` (`COMPLETED`) + Days 9–10 Real-User Testing triage (`docs/08`, ≥10 Participants)  
+- **Development:** `CLAUDE/TASK-008` *(same run — build `ETA_full` linear-regression forecasting and tests right away; do **NOT** wait for Day 10 user-testing triage!)*  
 - **Integration:** `REPLIT/TASK-004` (live production smoke verification)  
 - **Deployment:** Day-12 Feature Freeze  
 **Expected Deliverables:** Pure weighted linear-regression `ETA_full` forecasting engine + unit tests + all complex `P0`/`P1` functional bug fixes triaged from Wave 1 real-user testing  
@@ -32,8 +32,7 @@ Real Jordanian managers, cleaning staff, and drivers testing on their own phones
 - Zero LLM/GPU dependencies required.
 
 ## 5. Constraints
-- **DO NOT START** while `BACKLOG` (**wait for Day 10 user-testing triage**).
-- Work on branch `claude/task-009-forecasting-fixes`.
+- Proceed directly after `TASK-008` in the same continuous run (single branch e.g. `claude/full-build-v1` or `claude/task-009-forecasting-fixes`) — do **NOT** wait for Day 10 triage. User-testing bug fixes can be applied in a follow-up pass once real users test the live app.
 - Cut `ETA_full` polish before ever cutting `P0`/`P1` user-testing fixes.
 
 ## 6. Execution Guidance

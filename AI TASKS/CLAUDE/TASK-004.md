@@ -4,11 +4,11 @@
 **Owner:** Claude  
 **Supporting Agent:** Antigravity  
 **Priority:** MEDIUM  
-**Status:** BACKLOG  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (must reference approved `CLAUDE/TASK-001` & `TASK-002`)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` & `TASK-002` from the same run)*  
 **Dependencies:**  
-- **Development:** `CLAUDE/TASK-001` (`COMPLETED`), `CLAUDE/TASK-002` (`COMPLETED`)  
+- **Development:** `CLAUDE/TASK-001`, `CLAUDE/TASK-002` *(complete inline in the same run, no stop)*  
 - **Integration:** OSM road-snapping check on Day 1 for `PLACEHOLDER_VERIFY_ON_OSM_DAY1` coordinates  
 - **Deployment:** None  
 **Expected Deliverables:** `specs/amman-demo-dataset.md`, `specs/roi-sensitivity-matrix.md`  
@@ -34,7 +34,7 @@ Create two artifacts under `specs/`:
 - Label simulated data as `SIMULATED` and ROI figures as `Modeled projection`.
 
 ## 5. Constraints
-- **DO NOT START** while `CLAUDE/TASK-001` or `TASK-002` is not `COMPLETED`.
+- Complete right after `TASK-002` in the same continuous run — do **not** stop or wait for external approval.
 - Do **not** claim any named Amman mall, university, or municipality is a signed customer or partner.
 - Preserve `docs/05` base diesel (`0.900 JOD/L`) and CO₂ factor (`2.68 kg CO₂e/L`).
 

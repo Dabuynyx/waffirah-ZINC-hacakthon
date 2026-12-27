@@ -4,11 +4,11 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Replit *(Secrets, Live Preview & Integration Testing)*  
 **Priority:** CRITICAL  
-**Status:** BLOCKED  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (locked only after Antigravity approves `CLAUDE/TASK-001` & `TASK-002`)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` & `TASK-002` from the same run)*  
 **Dependencies:**  
-- **Development:** `CLAUDE/TASK-002` (`COMPLETED`) + `CLAUDE/TASK-005` (`COMPLETED`)  
+- **Development:** `CLAUDE/TASK-002` + `CLAUDE/TASK-005` *(same run — do **NOT** wait for external approval or `ORS_API_KEY`; `CACHED_2OPT` works offline)*  
 - **Integration:** `ORS_API_KEY` configured in Replit Secrets *(fallback `CACHED_2OPT` testable without it!)*  
 - **Deployment:** `REPLIT/TASK-002` (`Reserved VM`)  
 **Expected Deliverables:** Pre-solve eligibility gate, waste-segregated `ORS VROOM` client, matrix/polyline caching script, deterministic `CACHED_2OPT` fallback, shared hard `validateRouteCompatibility()` validator, Fixed-vs-Optimized comparison API, Jordan ROI/CO₂ engine, and passing fixture tests  
@@ -40,8 +40,7 @@ Because VROOM lacks native MCVRP/product-incompatibility rules, segregation must
 - Strict parity with `CLAUDE/TASK-002` and `docs/05` ROI formulas (±0.1 rounding).
 
 ## 5. Constraints
-- **DO NOT START** while `BLOCKED` (**zero production code before Hackathon Day 1**).
-- Work on branch `claude/task-006-routing-roi`.
+- Proceed directly after `TASK-005` in the same continuous run (single branch e.g. `claude/full-build-v1` or `claude/task-006-routing-roi`).
 - Never relax waste-stream segregation or turn hard rejection into a warning flag.
 
 ## 6. Execution Guidance

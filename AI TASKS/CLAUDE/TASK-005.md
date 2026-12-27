@@ -4,11 +4,11 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Replit *(Integration/Cloud PostgreSQL & Secrets)*  
 **Priority:** CRITICAL  
-**Status:** BLOCKED  
+**Status:** READY  
 **Created:** `2026-12-26`  
-**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (locked only after Antigravity approves `CLAUDE/TASK-001`)**  
+**Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run — do not wait for external approval)*  
 **Dependencies:**  
-- **Development:** Hackathon Day 1 + Approved `v1.0.0` (`CLAUDE/TASK-001` `COMPLETED`) *(does **NOT** wait on `REPLIT/TASK-001`!)*  
+- **Development:** `CLAUDE/TASK-001` *(same run — do **NOT** wait on Day 1 gate, Antigravity approval, or `REPLIT/TASK-001`!)*  
 - **Integration:** `REPLIT/TASK-001` (`COMPLETED` — Replit Managed PostgreSQL & Secrets)  
 - **Deployment:** `REPLIT/TASK-002` (`Reserved VM`)  
 **Expected Deliverables:** Full backend scaffold, declarative PG 15+ migrations, hardened security/CSRF/cookie auth, idempotent 18-bin seed script, `POST /api/v1/telemetry`, 10-state hysteresis engine, staleness watchdog, `SIMULATED` fleet engine, backup/recovery note, and automated API test suite  
@@ -46,9 +46,8 @@ Every dashboard view, routing solve, driver pickup action, and physical ESP32 pa
 - Automated integration test suite verifying every vector from `specs/telemetry-state-machine.md`.
 
 ## 5. Constraints
-- **DO NOT START** while `BLOCKED` (**zero production code before Hackathon Day 1**).
-- Work on branch `claude/task-005-core-backend` — never force-push `main` or overwrite Replit uncommitted files.
-- Never unilaterally deviate from `v1.0.0` without Antigravity approval.
+- Proceed directly after `TASK-001`–`004` in the same continuous run (single branch e.g. `claude/full-build-v1` or `claude/task-005-core-backend`). Never force-push `main` or overwrite Replit uncommitted files.
+- Never silently weaken `v1.0.0` security or segregation rules; document any contract tweak directly in `specs/`.
 - Never classify high-fill/low-weight cardboard as a sensor fault.
 
 ## 6. Execution Guidance
