@@ -9,7 +9,7 @@
 **Smart trash-can monitoring and targeted garbage-truck routing across Jordan — instead of trucks visiting every trash can on fixed routes, they go only to the targeted cans that actually need pickup.**
 
 [![Hackathon](https://img.shields.io/badge/ZINC_%C3%97_Replit-Jordan_Hackathon-0a4a36?style=for-the-badge&labelColor=06281e)](./docs/06-demo-playbook-and-14-day-roadmap.md)
-[![Phase](https://img.shields.io/badge/Phase-Research_%26_Discovery_Only-0f6b4e?style=for-the-badge&labelColor=06281e)](#scope-notice)
+[![Phase](https://img.shields.io/badge/Phase-Hackathon_Started_(Building)-0f6b4e?style=for-the-badge&labelColor=06281e)](#scope-notice)
 [![Build Window](https://img.shields.io/badge/Build_Window-14_Days-15803d?style=for-the-badge&labelColor=06281e)](./docs/06-demo-playbook-and-14-day-roadmap.md)
 [![Market](https://img.shields.io/badge/Market-Jordan_(Amman)-059669?style=for-the-badge&labelColor=06281e)](./docs/05-jordan-market-and-roi-model.md)
 
@@ -48,14 +48,14 @@
 | **Where does AI fit?** | Deterministic Operations Research (`VROOM`) handles routing and exact formulas handle JOD/CO₂ math. Lightweight **weighted linear regression** forecasts `ETA_full` overflow times and physics rules catch dusty/blocked lenses—zero forced LLM math or AI-washing. |
 | **Why does it save money?** | Fixed schedules send trucks to bins that are often only 24–45% full—burning **0.900 JOD/L** diesel (`60–85 L/100 km` for heavy compactors), wasting hydraulic idle fuel, and paying driver hours on empty stops. WAFFIRHA skips half-empty bins, cuts emergency overflow trips, and keeps waste streams uncontaminated so recyclables keep their resale value (*modeled 20–40% savings on dispersed, variable-fill routes—not daily-full residential streets*). See [Jordan Market & ROI Model](./docs/05-jordan-market-and-roi-model.md). |
 | **How does it make money?** | Low-cost retrofit hardware (~**38–68 JOD/unit** at 100+ outdoor pilot scale, 8–30× cheaper than imported 500–2,000+ JOD smart dumpsters) plus recurring SaaS/connectivity per container—targeting 20–40% collection cost reduction on dispersed, variable-fill commercial routes. See [Jordan Market & ROI Model](./docs/05-jordan-market-and-roi-model.md). |
-| **Where can I read the details?** | This repository is **pre-hackathon research only** (zero code or firmware yet) for our 14-day **ZINC × Replit Hackathon** build. Start with [Hardware Selection](./docs/02-hardware-and-sensor-selection.md), [Replit Analysis](./docs/01-replit-platform-analysis.md), or the [14-Day Roadmap](./docs/06-demo-playbook-and-14-day-roadmap.md). |
+| **Where can I read the details?** | **The ZINC × Replit Hackathon has started** — we are now in our 14-day build phase. Start with [Hardware Selection](./docs/02-hardware-and-sensor-selection.md), [Replit Analysis](./docs/01-replit-platform-analysis.md), or the [14-Day Roadmap](./docs/06-demo-playbook-and-14-day-roadmap.md). |
 
 ---
 
 ## Scope Notice
 
 > [!IMPORTANT]
-> **Pre-Hackathon Preparation Only.** This repository contains **zero production code, zero firmware, zero installed dependencies, and no locked-in application scaffold**. Every decision below is grounded in primary Replit documentation, Amman retail component listings, hardware electrical constraints, routing API limits, and verified Jordan waste & fuel data (December 2026) so the team enters Day 1 ready to build cleanly within 14 days.
+> **Hackathon Started — Build Phase Active.** The **ZINC × Replit Hackathon** has officially started. The research dossier below (grounded in primary Replit documentation, Amman retail component listings, hardware electrical constraints, routing API limits, and verified Jordan waste & fuel data as of December 2026) guides our 14-day build.
 
 ---
 
