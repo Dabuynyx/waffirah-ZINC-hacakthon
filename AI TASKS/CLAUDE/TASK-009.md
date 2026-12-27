@@ -1,0 +1,73 @@
+# TASK-009 — `ETA_full` Linear-Regression Forecasting & Complex Functional Fixes from User Testing
+
+**Task ID:** `CLAUDE/TASK-009`  
+**Owner:** Claude *(Primary Builder)*  
+**Supporting Agent:** Replit *(UI Polish & Post-Fix Live Verification)*  
+**Priority:** MEDIUM  
+**Status:** BACKLOG  
+**Created:** `2026-12-26`  
+**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (uses approved contract version)**  
+**Dependencies:**  
+- **Development:** `CLAUDE/TASK-008` (`COMPLETED`) + Days 9–10 Real-User Testing triage (`docs/08`, ≥10 Participants)  
+- **Integration:** `REPLIT/TASK-004` (live production smoke verification)  
+- **Deployment:** Day-12 Feature Freeze  
+**Expected Deliverables:** Pure weighted linear-regression `ETA_full` forecasting engine + unit tests + all complex `P0`/`P1` functional bug fixes triaged from Wave 1 real-user testing  
+**Final Reviewer:** Antigravity  
+
+---
+
+## 1. Objective
+Implement explainable **time-to-overflow (`ETA_full`) forecasting** and resolve every complex **`P0` / `P1` functional issue** uncovered by real-user phone testing (`docs/08`) ahead of the **Day 12 Feature Freeze** (moved from Replit V1 `TASK-005` under Workflow V2).
+
+## 2. Background
+Real Jordanian managers, cleaning staff, and drivers testing on their own phones always catch functional edge cases and confusing logic. Functional fixes take strict priority over visual polish or extra features.
+
+## 3. Scope
+- All `P0`/`P1` functional bugs assigned by Antigravity from Day 10 usability triage (`docs/08`).
+- Pure weighted linear-regression / EMA helper computing `fill_rate_pct_per_hr`, `weight_rate_kg_per_hr`, `eta_hours_to_full` (requiring ≥4 samples post-pickup before projecting).
+- Wire `eta_hours_to_full <= planning_horizon_hours` into `COLLECTION_REQUIRED` trigger (labeled *"Est. Time to Full (Linear Trend)"* + confidence).
+
+## 4. Requirements
+- Zero regressions against `CLAUDE/TASK-005`–`008` tests, waste segregation, or cookie SSE auth.
+- Zero LLM/GPU dependencies required.
+
+## 5. Constraints
+- **DO NOT START** while `BACKLOG` (**wait for Day 10 user-testing triage**).
+- Work on branch `claude/task-009-forecasting-fixes`.
+- Cut `ETA_full` polish before ever cutting `P0`/`P1` user-testing fixes.
+
+## 6. Execution Guidance
+Keep regression logic ~40 lines pure and deterministic, resetting the trend window after every confirmed pickup.
+
+## 7. Acceptance Criteria
+
+### Must-Pass Requirements
+1. All assigned `P0`/`P1` functional user-testing bugs resolved and verified with tests.
+2. `ETA_full` returns `INSUFFICIENT_DATA` for <4 samples, resets after pickup drop, and flags steep rising series accurately.
+3. Zero regressions across `CLAUDE/TASK-005`–`008` test suites.
+
+### Graceful-Degradation Requirements
+1. Stale/offline `BIN-01` pauses `ETA_full` (`STALE_DATA`) rather than projecting bogus overflow times.
+2. Routing works normally when a container lacks enough history for `ETA_full`.
+
+### Optional Enhancements
+1. Optional lightweight sparkline data feed showing recent fill trend slope.
+
+## 8. Testing and Verification
+- Run unit tests on flat, rising, post-pickup-drop, sparse, and noisy synthetic fill series.
+- Re-run impacted regression tests and paste actual output in Section 9.
+
+## 9. Handover
+*(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
+1. **Task ID and final status:**
+2. **Exact files created, modified, or deleted:**
+3. **GitHub branch and commit hash:**
+4. **Specification or contract version used:**
+5. **Tests executed and their actual results:**
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
+7. **Known limitations and unresolved issues:**
+8. **External dependencies and configuration required:**
+9. **Remaining work and recommended next task:**
+
+## 10. Final Review
+*(Reserved for Antigravity — do not edit.)*

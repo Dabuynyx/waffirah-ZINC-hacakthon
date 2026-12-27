@@ -1,0 +1,83 @@
+# TASK-007 — Pluggable ESP32 Dual-Sensor Firmware Implementation (`IFillSensor`/`IWeightSensor` + Sim Mode)
+
+**Task ID:** `CLAUDE/TASK-007`  
+**Owner:** Claude *(Primary Builder)*  
+**Supporting Agent:** Antigravity *(Bench Testing Oversight & Review)*  
+**Priority:** HIGH  
+**Status:** BLOCKED  
+**Created:** `2026-12-26`  
+**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (locked only after Antigravity approves `CLAUDE/TASK-001` & `TASK-003`)**  
+**Dependencies:**  
+- **Development:** Hackathon Day 1 + `CLAUDE/TASK-003` (`COMPLETED`) *(does **NOT** wait on hardware purchase — builds pluggable drivers + `SimulatedSensorDriver` + host tests first!)*  
+- **Integration:** Local Hardware Purchase Confirmed + Physical Bench Validation (`docs/02`) + `REPLIT/TASK-002` (`Reserved VM` URL)  
+- **Deployment:** Venue 2.4 GHz Hotspot Soak Test (Day 13)  
+**Expected Deliverables:** PlatformIO/Arduino ESP32 firmware with `IFillSensor`/`IWeightSensor` abstraction, pluggable drivers (`VL53L0X`, `HC-SR04`, `VL53L1X`, `HX711`, `SimulatedSensorDriver`), `config.h`, dual-core FreeRTOS, 20-entry ring buffer, host unit tests, and bench calibration guide  
+**Final Reviewer:** Antigravity  
+
+---
+
+## 1. Objective
+Implement the **ESP32 dual-sensor prototype firmware** on branch `claude/task-007-esp32-firmware` matching `CLAUDE/TASK-003` and `CLAUDE/TASK-001` (`v1.0.0`) so physical container `BIN-01` streams reliable, filtered distance + weight telemetry over HTTPS to Replit `Reserved VM`.
+
+## 2. Background
+This task executes Days 3–4 of the 14-day roadmap **only after** hardware is purchased in Amman and Hackathon Day 1 begins. Building it directly from Claude's `TASK-003` spec ensures dual-core isolation, I2C hang recovery, HX711 10 Hz stability, and offline ring-buffer resilience.
+
+## 3. Scope
+- **Pluggable Sensor Abstraction:** Implement `IFillSensor` and `IWeightSensor` interfaces, separate driver files (`VL53L0XDriver`, `HCSR04Driver`, `VL53L1XDriver`, `HX711Driver`, **`SimulatedSensorDriver`**), and `config.h` for pin assignments, calibration values, and sampling intervals.
+- **Graceful Single-Sensor Health:** Independent sensor health checks so if one sensor fails, the other continues reporting accurately.
+- **Do NOT describe hardware as verified** until physically bench-tested with purchased components (explicitly distinguish `SimulatedSensorDriver` host tests from physical bench tests!).
+- **ESP32 firmware project** (`firmware/esp32-bin01/`, PlatformIO or Arduino structure) using `RobTillaart/HX711` (`fastProcessor = true`, 10 Hz), `pololu/vl53l0x-arduino`, and `bblanchon/ArduinoJson`.
+- Dual-core FreeRTOS tasks (`Core 1` sensor acquisition; `Core 0` Wi-Fi + `mbedTLS` HTTPS POST).
+- 10-sample median + MAD/IQR outlier filter, I2C 9-pulse SCL recovery, `<25 mm` obstruction detection, `8190`/`65535` range guards, `-0.2..0.0 kg` deadband, `>5.0 kg` overload flag.
+- 20-entry static RAM ring buffer (`seq`, `uptime_s`, exponential backoff `2→4→8→16→30 s`, drop-oldest).
+- Exact `X-Device-Key` HTTPS POST matching `CLAUDE/TASK-001` `v1.0.0` (never hardcode Wi-Fi credentials or keys in Git — use ignored `secrets.h` + committed `secrets.h.example`!).
+- Host-runnable unit tests verifying filter math against `specs/sensor-filtering-test-vectors.json`.
+
+## 4. Requirements
+- Match pinout in `docs/02` (`VL53L0X`: `GPIO 21/22`; `HX711`: `GPIO 18/19`; **avoid `GPIO 12`** strapping pin!).
+- Respect `1 req / 2 s` backend rate limit (heartbeat every 4–5 s; delta trigger ≥5% / ≥0.15 kg).
+- Log `ESP.getFreeHeap()` and flag warning if `<120 KB`.
+- Keep `empty_mm` / `full_mm` **server-side only** (firmware sends `raw_distance_mm`!).
+- Zero real secrets committed to Git.
+
+## 5. Constraints
+- **DO NOT START** while `BLOCKED` (**zero `.ino`/`.cpp` firmware before Hackathon Day 1 and hardware purchase confirmation**).
+- Work on branch `claude/task-007-esp32-firmware`.
+- **Honesty rule:** Never claim physical hardware tests passed until flashed and verified on the actual ESP32 + sensors + demo bin!
+
+## 6. Execution Guidance
+Keep filter/ring-buffer logic in pure C++ headers with zero Arduino globals so host-side tests (`g++` / PlatformIO native) run cleanly before flashing onto hardware.
+
+## 7. Acceptance Criteria
+
+### Must-Pass Requirements
+1. Compiles cleanly for `esp32dev` (with pinned libraries from `docs/07`).
+2. Host-runnable filter & ring-buffer tests pass all vectors in `specs/sensor-filtering-test-vectors.json`.
+3. `secrets.h.example` provided; zero real credentials in Git.
+4. Payload matches `CLAUDE/TASK-001` `v1.0.0` exactly (`X-Device-Key` header, `raw_distance_mm`, `seq`, `uptime_s`, `rssi_dbm`, `free_heap_bytes`, `sensor_status`).
+
+### Graceful-Degradation Requirements
+1. Disconnecting Wi-Fi/Replit queues up to 20 readings in RAM ring buffer and drains cleanly on reconnect without rebooting.
+2. Disconnecting `VL53L0X` or `HX711` sends fault health status without hanging the watchdog or crashing FreeRTOS.
+
+### Optional Enhancements
+1. Onboard LED blink indicator when `POST /api/v1/telemetry` returns `trigger_collection: true`.
+
+## 8. Testing and Verification
+- Run host-side unit tests for filter & ring buffer (always required).
+- When hardware arrives (Days 3–4): run 30-min HTTPS soak test to Replit `Reserved VM`, confirm flat free heap, test 60 s hotspot drop/reconnect, calibrate with 1.0/1.5 L water bottle. Explicitly state whether tests were *host-simulated* or *physical hardware*.
+
+## 9. Handover
+*(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
+1. **Task ID and final status:**
+2. **Exact files created, modified, or deleted:**
+3. **GitHub branch and commit hash:**
+4. **Specification or contract version used:**
+5. **Tests executed and their actual results:**
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
+7. **Known limitations and unresolved issues:**
+8. **External dependencies and configuration required:**
+9. **Remaining work and recommended next task:**
+
+## 10. Final Review
+*(Reserved for Antigravity — do not edit.)*

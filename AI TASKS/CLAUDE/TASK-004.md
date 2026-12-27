@@ -1,0 +1,74 @@
+# TASK-004 — 18-Container Amman Demo Dataset, Diurnal Fill Curves & ROI Sensitivity Audit
+
+**Task ID:** `CLAUDE/TASK-004`  
+**Owner:** Claude  
+**Supporting Agent:** Antigravity  
+**Priority:** MEDIUM  
+**Status:** BACKLOG  
+**Created:** `2026-12-26`  
+**Contract Version:** Target Baseline `v1.0.0` — **DRAFT (must reference approved `CLAUDE/TASK-001` & `TASK-002`)**  
+**Dependencies:**  
+- **Development:** `CLAUDE/TASK-001` (`COMPLETED`), `CLAUDE/TASK-002` (`COMPLETED`)  
+- **Integration:** OSM road-snapping check on Day 1 for `PLACEHOLDER_VERIFY_ON_OSM_DAY1` coordinates  
+- **Deployment:** None  
+**Expected Deliverables:** `specs/amman-demo-dataset.md`, `specs/roi-sensitivity-matrix.md`  
+**Final Reviewer:** Antigravity  
+
+---
+
+## 1. Objective
+Produce a schema-compliant seed specification for the 18-container Amman demonstration network (`BIN-01` live hardware at KHBP/ZINC + `BIN-02..18` simulated), vehicles defaulting to **`compartment_mode = 'SINGLE_STREAM'`**, realistic diurnal fill-rate curves, and an honest best/base/worst Jordan ROI sensitivity matrix.
+
+## 2. Background
+Demo credibility collapses if simulated containers have nonsensical capacities, impossible fill rates, unsegregated vehicles, or cherry-picked savings assumptions. Aligning all seed records to `CLAUDE/TASK-001` and `TASK-002` makes Replit's seed script effortless and defensible under judge Q&A.
+
+## 3. Scope
+Create two artifacts under `specs/`:
+1. **`specs/amman-demo-dataset.md`** — Complete seed spec for 18 containers, 2–3 vehicles (`SINGLE_STREAM` default; optional 1 `MULTI_COMPARTMENT_VERIFIED` illustrative example only if flagged with explicit verification metadata), depots, stream default densities, and diurnal fill curves.
+2. **`specs/roi-sensitivity-matrix.md`** — Sensitivity table testing Jordan diesel (`0.70–1.05 JOD/L`), vehicle classes (`16` vs `70 L/100 km`), outdoor BOM (`38–68 JOD/unit`), and distance reduction (`15%–40%`).
+
+## 4. Requirements
+- Every column and enum matches `specs/database-schema.sql` (`v1.0.0`).
+- Preserve `BIN-01` (`ZINC / KHBP`, `CARDBOARD`, `is_hardware_bound = true`) and the initial 10-triggered / 8-skipped story from `docs/06`.
+- **No fabricated street coordinates:** Any unverified coordinate must be flagged `PLACEHOLDER_VERIFY_ON_OSM_DAY1`.
+- Label simulated data as `SIMULATED` and ROI figures as `Modeled projection`.
+
+## 5. Constraints
+- **DO NOT START** while `CLAUDE/TASK-001` or `TASK-002` is not `COMPLETED`.
+- Do **not** claim any named Amman mall, university, or municipality is a signed customer or partner.
+- Preserve `docs/05` base diesel (`0.900 JOD/L`) and CO₂ factor (`2.68 kg CO₂e/L`).
+
+## 6. Execution Guidance
+Model realistic Amman schedules (university cafeteria lunch organic spikes 12:00–15:00; mall cardboard spikes evenings/weekends; business park quiet Friday–Saturday).
+
+## 7. Acceptance Criteria
+
+### Must-Pass Requirements
+1. Every container, vehicle, and compartment row validates against `CLAUDE/TASK-001` `CHECK` bounds and `CLAUDE/TASK-002` segregation rules.
+2. Unverified coordinates carry `PLACEHOLDER_VERIFY_ON_OSM_DAY1`.
+3. Every ROI sensitivity row computes cleanly with exact `docs/05` equations (zero arithmetic errors).
+
+### Graceful-Degradation Requirements
+1. Dataset supports demoing cleanly even with `BIN-01` offline (clearly showing `OFFLINE` on `BIN-01` while `BIN-02..18` remain demonstrably `SIMULATED`).
+
+### Optional Enhancements
+1. Include a Ramadan/Eid peak-surge multiplier profile clearly labeled as a scenario preset.
+
+## 8. Testing and Verification
+- Independently recompute each sensitivity matrix row with `docs/05` formulas.
+- Confirm triggered demo bins satisfy vehicle `SINGLE_STREAM` / verified compartment capacities.
+
+## 9. Handover
+*(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
+1. **Task ID and final status:**
+2. **Exact files created, modified, or deleted:**
+3. **GitHub branch and commit hash:**
+4. **Specification or contract version used:**
+5. **Tests executed and their actual results:**
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
+7. **Known limitations and unresolved issues:**
+8. **External dependencies and configuration required:**
+9. **Remaining work and recommended next task:**
+
+## 10. Final Review
+*(Reserved for Antigravity — do not edit.)*
