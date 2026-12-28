@@ -1,0 +1,13 @@
+import { createApp } from "./app";
+import { loadConfig } from "./config";
+import { createPool, log, migrate } from "./db";
+import { seed } from "./db/seed";
+const cfg = loadConfig(), db = createPool(cfg.databaseUrl);
+await migrate(db); await seed(db, cfg.deviceKeyHash);
+const a = await createApp(cfg, db);
+const server = a.app.listen(cfg.port, "0.0.0.0", () => log("listening", { port: cfg.port }));
+await a.start();
+if (!cfg.adminPinHash || !cfg.driverPinHash) log("login_disabled", { reason: "ADMIN_PIN_HASH or DRIVER_PIN_HASH is empty" });
+let closing = false;
+const shutdown = () => { if (closing) return; closing = true; a.stop(); server.close(() => void db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref(); };
+process.on("SIGTERM", shutdown); process.on("SIGINT", shutdown);
