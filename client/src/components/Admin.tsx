@@ -1,0 +1,17 @@
+import type { ReactNode } from "react";
+import type { Snapshot } from "../../../shared/contract";
+import { useLang } from "../i18n";
+import { post } from "../lib/api";
+import { useAction } from "./ui";
+const numbers = (f: HTMLFormElement) => Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, Number(v)]));
+const Group = ({ title, children }: { title: string; children: ReactNode }) => <fieldset className="grid gap-3 border-t border-line pt-3 first:border-0 first:pt-0"><legend className="float-start mb-1 w-full font-bold">{title}</legend>{children}</fieldset>;
+const Num = ({ name, label, value, min, max, step }: { name: string; label: string; value: number; min: number; max: number; step: string }) => <label className="flex flex-col justify-end"><span className="label">{label}</span><input name={name} type="number" required defaultValue={value} min={min} max={max} step={step} className="field" /></label>;
+export function Admin({ snapshot: s, refresh, onAuth }: { snapshot: Snapshot; refresh: () => Promise<unknown>; onAuth: () => void }) {
+  const { t } = useLang(), a = useAction(refresh, onAuth), b = s.containers.find((c) => c.is_hardware_bound), v = s.settings;
+  const Toggle = ({ label, on, path }: { label: string; on: boolean; path: string }) => <button role="switch" aria-checked={on} className="btn justify-between" disabled={a.busy} onClick={() => a.run(() => post(path, { enabled: !on }))}><span>{label}</span><span className={`rounded-full px-2 py-0.5 text-xs ${on ? "bg-brand text-white" : "bg-line text-ink"}`}>{t(on ? "on" : "off")}</span></button>;
+  return <section className="grid gap-5 p-4">{a.note}
+    {b && <Group title={t("calibration")}><form key={`${b.empty_mm}-${b.full_mm}`} className="grid gap-3" onSubmit={(e) => { e.preventDefault(); const body = numbers(e.currentTarget); void a.run(() => post(`/admin/calibration/${b.container_id}`, body)); }}><div className="grid grid-cols-2 gap-3"><Num name="empty_mm" label={t("empty_mm")} value={b.empty_mm} min={1} max={4000} step="1" /><Num name="full_mm" label={t("full_mm")} value={b.full_mm} min={0} max={4000} step="1" /></div><button className="btn" disabled={a.busy}>{t("save")}</button></form><button className="btn" disabled={a.busy} onClick={() => a.run(() => post(`/admin/tare/${b.container_id}`))}>{t("tare")}</button><p className="text-sm text-muted">{t("tare_hint")}</p></Group>}
+    <Group title={t("demo")}><Toggle label={t("replay")} on={s.replay_mode} path="/admin/replay-mode" /><Toggle label={t("simulator")} on={s.simulator_running} path="/admin/simulator" /><button className="btn" disabled={a.busy} onClick={() => a.run(() => post("/admin/demo-reset"))}>{t("reset")}</button><p className="text-sm text-muted">{t("reset_hint")}</p></Group>
+    <Group title={t("economics")}><form key={JSON.stringify(v)} className="grid gap-3" onSubmit={(e) => { e.preventDefault(); const body = numbers(e.currentTarget); void a.run(() => post("/admin/settings", body)); }}><Num name="diesel_price_jod_per_l" label={t("diesel_price")} value={v.diesel_price_jod_per_l} min={0.1} max={5} step="any" /><Num name="driver_hourly_jod" label={t("wage")} value={v.driver_hourly_jod} min={0} max={100} step="any" /><Num name="planning_horizon_hours" label={t("horizon")} value={v.planning_horizon_hours} min={1} max={48} step="any" /><button className="btn" disabled={a.busy}>{t("save")}</button></form></Group>
+  </section>;
+}
