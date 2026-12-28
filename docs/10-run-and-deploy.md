@@ -24,7 +24,7 @@ npm run dev
 
 ## Deploy on Replit
 
-`.replit` holds the run, build and deployment settings.
+`.replit` holds the run, build and deployment settings. Public port 80 goes to 5173: the Vite server in development, the built app when published. In the workspace, **Run** works straight away: missing development secrets are created in `.env`.
 
 1. **Import from GitHub**, then check out the branch you want.
 2. **Database:** add PostgreSQL. Replit sets `DATABASE_URL`.
