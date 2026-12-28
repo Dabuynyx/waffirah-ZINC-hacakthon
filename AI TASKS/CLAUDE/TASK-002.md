@@ -83,7 +83,7 @@ Keep the post-solve validator spec language-agnostic and crystal clear (pure pre
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
 1. **Task ID and final status:** `CLAUDE/TASK-002`: `REVIEW`
 2. **Exact files created, modified, or deleted:** `specs/routing-cvrp-fallback.md`, `specs/polyline-caching-strategy.md`, `specs/routing-test-fixtures.json`, `data/amman-sites.json`, `data/amman-road-cache.json`, `scripts/build-road-cache.mjs`
-3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
 4. **Specification or contract version used:** `v1.0.0`
 5. **Tests executed and their actual results:** All 11 fixtures pass, including the rejection traps. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
 6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 5 passed. Graceful 1 and 2 passed.

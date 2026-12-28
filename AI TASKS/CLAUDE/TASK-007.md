@@ -70,7 +70,7 @@ Keep filter/ring-buffer logic in pure C++ headers with zero Arduino globals so h
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
 1. **Task ID and final status:** `CLAUDE/TASK-007`: `REVIEW`
 2. **Exact files created, modified, or deleted:** `firmware/esp32-bin01/`, `tests/firmware-contract.test.ts`
-3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
 4. **Specification or contract version used:** `v1.0.0`
 5. **Tests executed and their actual results:** Host tests in `gcc:13` with address and undefined-behaviour checks: 101 of 101 passed. The C++ payloads pass the server's own validation. ESP32 compile: **not verified**. The toolchain download had not finished. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
 6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 **not verified**. Must-Pass 2 to 4 passed. Graceful 1 and 2 were checked in host logic only. The LED indicator is written and untested.

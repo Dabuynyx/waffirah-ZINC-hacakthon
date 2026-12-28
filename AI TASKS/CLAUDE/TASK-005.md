@@ -77,7 +77,7 @@ Keep database connection pooling compatible with Replit Managed PostgreSQL (auto
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
 1. **Task ID and final status:** `CLAUDE/TASK-005`: `REVIEW`
 2. **Exact files created, modified, or deleted:** `server/` (except `server/routing/`), `.env.example`, `package.json`, `scripts/migrate.ts`, `scripts/generate-secrets.mjs`, `scripts/dev.mjs`, `tests/auth.test.ts`, `tests/telemetry.test.ts`, `tests/events.test.ts`, `tests/secrets.test.ts`, `tests/dev-proxy.test.ts`, `scripts/check-dev.mjs`
-3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
 4. **Specification or contract version used:** `v1.0.0`
 5. **Tests executed and their actual results:** Covers cookies, rotation, revocation, expiry, login limits (also in parallel), CSRF, roles, a second organization, replay, reboot, rate limits, staleness, seeding twice and a restart on the same data. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
 6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 5 passed. Graceful 1 and 2 passed. Optional 1 passed.

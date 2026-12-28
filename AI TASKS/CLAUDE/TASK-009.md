@@ -60,7 +60,7 @@ Keep regression logic ~40 lines pure and deterministic, resetting the trend wind
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
 1. **Task ID and final status:** `CLAUDE/TASK-009`: `REVIEW`
 2. **Exact files created, modified, or deleted:** `server/forecast/eta.ts`, `server/containers.ts`, `client/src/components/History.tsx`, `tests/forecast.test.ts`
-3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
 4. **Specification or contract version used:** `v1.0.0`
 5. **Tests executed and their actual results:** Covers too few samples, reset after pickup, noise, stable bins, stale data and weight filling first. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
 6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 2 and 3 passed. Must-Pass 1 does not apply yet: no user testing has taken place. Graceful 1 and 2 passed. Optional 1 passed.

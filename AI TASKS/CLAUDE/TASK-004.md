@@ -62,7 +62,7 @@ Model realistic Amman schedules (university cafeteria lunch organic spikes 12:00
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
 1. **Task ID and final status:** `CLAUDE/TASK-004`: `REVIEW`
 2. **Exact files created, modified, or deleted:** `specs/amman-demo-dataset.md`, `specs/roi-sensitivity-matrix.md`, `scripts/generate-specs.ts`, `server/db/seedData.ts`, `server/simulator/profiles.ts`
-3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
 4. **Specification or contract version used:** `v1.0.0`
 5. **Tests executed and their actual results:** All rows load under the database constraints. All 22 ROI rows were recalculated independently and match. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
 6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 3 passed. Graceful 1 passed. The Ramadan preset is documented only.
