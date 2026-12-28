@@ -15,3 +15,10 @@
 .env
 .env.*
 !.env.example
+
+node_modules/
+dist/
+.data/
+firmware/**/secrets.h
+firmware/**/.pio/
+*.log

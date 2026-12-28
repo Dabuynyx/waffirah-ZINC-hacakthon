@@ -1,0 +1,43 @@
+{
+  "contract_version": "1.0.0",
+  "note": "Solve scenarios use the seed fleet and containers at their initial demo values. Validate scenarios carry their own vehicle.",
+  "solve": [
+    {"id": 1, "name": "nothing triggered", "containers": [], "expect": {"routes": {}, "unassigned": []}},
+    {"id": 2, "name": "only BIN-01 cardboard", "containers": ["BIN-01"], "expect": {"routes": {"VAN-01": ["BIN-01"]}, "unassigned": []}},
+    {"id": 3, "name": "all 18 triggered", "containers": ["BIN-01","BIN-02","BIN-03","BIN-04","BIN-05","BIN-06","BIN-07","BIN-08","BIN-09","BIN-10","BIN-11","BIN-12","BIN-13","BIN-14","BIN-15","BIN-16","BIN-17","BIN-18"],
+      "expect": {"routes": {"VAN-01": ["BIN-01","BIN-03","BIN-04","BIN-06","BIN-07","BIN-10","BIN-12","BIN-13","BIN-16"], "TRUCK-01": ["BIN-02","BIN-05","BIN-08","BIN-11","BIN-17"], "TRUCK-02": ["BIN-09","BIN-14","BIN-15","BIN-18"]}, "unassigned": []}},
+    {"id": 4, "name": "demo mix, 10 triggered and 8 skipped", "containers": ["BIN-02","BIN-03","BIN-05","BIN-06","BIN-07","BIN-10","BIN-11","BIN-14","BIN-16","BIN-17"],
+      "expect": {"routes": {"VAN-01": ["BIN-03","BIN-06","BIN-07","BIN-10","BIN-16"], "TRUCK-01": ["BIN-02","BIN-05","BIN-11","BIN-17"], "TRUCK-02": ["BIN-14"]}, "unassigned": []}},
+    {"id": 5, "name": "organic bin never enters the recycling van", "containers": ["BIN-01","BIN-02"], "vehicles": ["VAN-01"],
+      "expect": {"routes": {"VAN-01": ["BIN-01"]}, "unassigned": [{"container_id": "BIN-02", "reason": "NO_COMPATIBLE_VEHICLE"}]}}
+  ],
+  "validate": [
+    {"id": 6, "name": "single compartment multi-skill trap",
+      "vehicle": {"compartment_mode": "SINGLE_STREAM", "supported_streams": ["CARDBOARD","PLASTIC_METAL"], "max_volume_liters": 3000, "max_weight_kg": 800, "compartments": []},
+      "jobs": [{"container_id": "A", "waste_stream": "CARDBOARD", "volume_l": 100, "weight_kg": 5}, {"container_id": "B", "waste_stream": "PLASTIC_METAL", "volume_l": 100, "weight_kg": 4}],
+      "expect": {"valid": false, "codes": ["MIXED_STREAMS_SINGLE_COMPARTMENT"]}},
+    {"id": 7, "name": "unverified compartment trap",
+      "vehicle": {"compartment_mode": "MULTI_COMPARTMENT_VERIFIED", "supported_streams": ["CARDBOARD","PLASTIC_METAL"], "max_volume_liters": 3000, "max_weight_kg": 800,
+        "compartments": [{"compartment_id": "C1", "assigned_waste_stream": "CARDBOARD", "max_volume_liters": 1500, "max_weight_kg": 400, "is_physically_separated_verified": true}, {"compartment_id": "C2", "assigned_waste_stream": "PLASTIC_METAL", "max_volume_liters": 1500, "max_weight_kg": 400, "is_physically_separated_verified": false}]},
+      "jobs": [{"container_id": "A", "waste_stream": "CARDBOARD", "volume_l": 100, "weight_kg": 5}, {"container_id": "B", "waste_stream": "PLASTIC_METAL", "volume_l": 100, "weight_kg": 4}],
+      "expect": {"valid": false, "codes": ["UNVERIFIED_COMPARTMENT"]}},
+    {"id": 8, "name": "verified compartments within limits",
+      "vehicle": {"compartment_mode": "MULTI_COMPARTMENT_VERIFIED", "supported_streams": ["CARDBOARD","PLASTIC_METAL"], "max_volume_liters": 3000, "max_weight_kg": 800,
+        "compartments": [{"compartment_id": "C1", "assigned_waste_stream": "CARDBOARD", "max_volume_liters": 1500, "max_weight_kg": 400, "is_physically_separated_verified": true}, {"compartment_id": "C2", "assigned_waste_stream": "PLASTIC_METAL", "max_volume_liters": 1500, "max_weight_kg": 400, "is_physically_separated_verified": true}]},
+      "jobs": [{"container_id": "A", "waste_stream": "CARDBOARD", "volume_l": 1400, "weight_kg": 70}, {"container_id": "B", "waste_stream": "PLASTIC_METAL", "volume_l": 100, "weight_kg": 4}],
+      "expect": {"valid": true, "codes": []}},
+    {"id": 9, "name": "one compartment overflows while the truck has space",
+      "vehicle": {"compartment_mode": "MULTI_COMPARTMENT_VERIFIED", "supported_streams": ["CARDBOARD","PLASTIC_METAL"], "max_volume_liters": 3000, "max_weight_kg": 800,
+        "compartments": [{"compartment_id": "C1", "assigned_waste_stream": "CARDBOARD", "max_volume_liters": 1500, "max_weight_kg": 400, "is_physically_separated_verified": true}, {"compartment_id": "C2", "assigned_waste_stream": "PLASTIC_METAL", "max_volume_liters": 1500, "max_weight_kg": 400, "is_physically_separated_verified": true}]},
+      "jobs": [{"container_id": "A", "waste_stream": "CARDBOARD", "volume_l": 1600, "weight_kg": 80}, {"container_id": "B", "waste_stream": "PLASTIC_METAL", "volume_l": 100, "weight_kg": 4}],
+      "expect": {"valid": false, "codes": ["COMPARTMENT_VOLUME_EXCEEDED"]}},
+    {"id": 10, "name": "unsupported stream",
+      "vehicle": {"compartment_mode": "SINGLE_STREAM", "supported_streams": ["ORGANIC","GENERAL"], "max_volume_liters": 8000, "max_weight_kg": 4000, "compartments": []},
+      "jobs": [{"container_id": "A", "waste_stream": "CARDBOARD", "volume_l": 100, "weight_kg": 5}],
+      "expect": {"valid": false, "codes": ["UNSUPPORTED_STREAM"]}},
+    {"id": 11, "name": "vehicle weight exceeded",
+      "vehicle": {"compartment_mode": "SINGLE_STREAM", "supported_streams": ["ORGANIC"], "max_volume_liters": 8000, "max_weight_kg": 50, "compartments": []},
+      "jobs": [{"container_id": "A", "waste_stream": "ORGANIC", "volume_l": 100, "weight_kg": 30}, {"container_id": "B", "waste_stream": "ORGANIC", "volume_l": 100, "weight_kg": 30}],
+      "expect": {"valid": false, "codes": ["VEHICLE_WEIGHT_EXCEEDED"]}}
+  ]
+}

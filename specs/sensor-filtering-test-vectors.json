@@ -1,0 +1,21 @@
+{
+  "contract_version": "1.0.0",
+  "provenance": "SYNTHETIC. Not recorded from hardware.",
+  "distance": [
+    {"name": "steady noise", "samples": [398,401,400,399,402,400,398,401,400,399], "expect": {"ok": true, "value": 400}},
+    {"name": "single 8190 spike", "samples": [400,401,399,8190,400,402,398,400,401,399], "expect": {"ok": true, "value": 400}},
+    {"name": "in-range spike rejected by MAD", "samples": [400,401,399,1200,400,402,398,400,401,399], "expect": {"ok": true, "value": 400}},
+    {"name": "cardboard step mostly inside window", "samples": [400,399,136,135,134,135,136,135,134,135], "expect": {"ok": true, "value": 135}},
+    {"name": "covered lens is still reported", "samples": [12,13,12,11,12,12,13,12,11,12], "expect": {"ok": true, "value": 12}},
+    {"name": "all out of range", "samples": [8190,8190,8190,65535,8190,8190,8190,8190,65535,8190], "expect": {"ok": false}},
+    {"name": "too few good samples", "samples": [400,8190,8190,401,8190,8190,399,8190,8190,400], "expect": {"ok": false}}
+  ],
+  "weight": [
+    {"name": "empty baseline noise", "samples": [0.003,-0.004,0.002,-0.001,0.0,0.004,-0.003,0.001,-0.002,0.002], "expect": {"ok": true, "value": 0.0, "overload": false}},
+    {"name": "single 4.2 kg spike", "samples": [0.42,0.421,0.419,4.62,0.42,0.422,0.418,0.42,0.421,0.419], "expect": {"ok": true, "value": 0.42, "overload": false}},
+    {"name": "thermal drift clamps to zero", "samples": [-0.05,-0.051,-0.049,-0.05,-0.052,-0.048,-0.05,-0.051,-0.049,-0.05], "expect": {"ok": true, "value": 0.0, "overload": false}},
+    {"name": "water bottle step", "samples": [0.15,0.15,2.15,2.151,2.149,2.15,2.152,2.148,2.15,2.15], "expect": {"ok": true, "value": 2.15, "overload": false}},
+    {"name": "overload flagged, value kept", "samples": [5.3,5.31,5.29,5.3,5.3,5.32,5.28,5.3,5.31,5.29], "expect": {"ok": true, "value": 5.3, "overload": true}},
+    {"name": "missing amplifier", "samples": [null,null,null,null,null,null,null,null,null,null], "expect": {"ok": false}}
+  ]
+}

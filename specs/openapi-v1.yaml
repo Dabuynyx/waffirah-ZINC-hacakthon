@@ -1,0 +1,356 @@
+openapi: 3.1.0
+info:
+  title: WAFFIRHA API
+  version: 1.0.0
+  x-contract-version: "1.0.0"
+  description: |
+    Session cookie `waffirha_session` is `HttpOnly; Secure; SameSite=Lax`. It holds a random 256-bit token.
+    The server stores only its HMAC. Each login revokes the previous session and issues a new token.
+    Tokens are never accepted in a URL. Every state-changing request except telemetry needs a same-origin
+    `Origin` (or `Referer`) and `X-Requested-With: Waffirha`. JSON bodies are limited to 100 KB, telemetry to 16 KB.
+    `VIEWER` means no session: public operational data only. `DRIVER` sees and changes only their own vehicle's route.
+    `ADMIN` is limited to their own organization.
+servers: [{ url: / }]
+paths:
+  /api/v1/telemetry:
+    post:
+      summary: ESP32 packet. Server derives container, fill percent and provenance.
+      security: [{ deviceKey: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TelemetryPacket' } } } }
+      responses:
+        '200': { description: Stored, content: { application/json: { schema: { $ref: '#/components/schemas/TelemetryAck' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooMany' }
+  /api/v1/auth/session:
+    post:
+      summary: Log in with a PIN. Five failed attempts per IP in 15 minutes, then 429.
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [actor_id, pin]
+              properties: { actor_id: { type: string, examples: [DRV-01] }, pin: { type: string, minLength: 4, maxLength: 128 } }
+      responses:
+        '200':
+          description: Session created
+          headers: { Set-Cookie: { schema: { type: string } } }
+          content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooMany' }
+  /api/v1/auth/logout:
+    post:
+      summary: Revoke the session now, close its event streams and clear the cookie.
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      responses: { '204': { description: Logged out }, '403': { $ref: '#/components/responses/Forbidden' } }
+  /api/v1/auth/me:
+    get:
+      summary: Current role. Returns VIEWER when there is no valid session.
+      responses: { '200': { description: Identity, content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } } } }
+  /api/v1/events:
+    get:
+      summary: Server-sent events. At most 10 connections per IP.
+      description: |
+        Events: `container` (Container), `alerts`, `routes` and `settings` (refetch the snapshot), `ping`, `auth_expired`.
+        A session is checked on open and every 60 s. When it ends the server sends `auth_expired` and closes the stream.
+        EventSource reconnects by itself. While it is down, clients poll `GET /api/v1/snapshot` every 5 s.
+      responses:
+        '200': { description: Stream, content: { text/event-stream: { schema: { type: string } } } }
+        '429': { $ref: '#/components/responses/TooMany' }
+  /api/v1/snapshot:
+    get:
+      summary: Everything a screen needs. Drivers receive only their own route and vehicle.
+      responses: { '200': { description: Snapshot, content: { application/json: { schema: { $ref: '#/components/schemas/Snapshot' } } } } }
+  /api/v1/containers:
+    get:
+      parameters:
+        - { name: waste_stream, in: query, schema: { $ref: '#/components/schemas/WasteStream' } }
+        - { name: collection_required, in: query, schema: { type: string, enum: ['true', 'false'] } }
+      responses:
+        '200': { description: List, content: { application/json: { schema: { type: object, required: [containers], properties: { containers: { type: array, items: { $ref: '#/components/schemas/Container' } } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/v1/containers/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      summary: One container with recent readings.
+      responses:
+        '200': { description: Container, content: { application/json: { schema: { type: object, required: [container, readings], properties: { container: { $ref: '#/components/schemas/Container' }, readings: { type: array, items: { $ref: '#/components/schemas/Reading' } } } } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      summary: ADMIN. Change the configured stream (audited) or thresholds, or clear a driver exception.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                waste_stream: { $ref: '#/components/schemas/WasteStream' }
+                fill_threshold_pct: { type: number, exclusiveMinimum: 0, maximum: 100 }
+                weight_threshold_kg: { type: number, exclusiveMinimum: 0 }
+                clear_follow_up: { type: boolean, const: true }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/Container' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /api/v1/routes/optimize:
+    post:
+      summary: ADMIN. Plan routes. Falls back to CACHED_2OPT and still returns 200 when ORS is unreachable.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                assignments:
+                  description: Optional manual plan. Checked by the same validator and rejected with 422 if unsafe.
+                  type: array
+                  maxItems: 20
+                  items: { type: object, required: [vehicle_id, container_ids], properties: { vehicle_id: { type: string }, container_ids: { type: array, minItems: 1, items: { type: string } } } }
+      responses:
+        '200': { description: Saved plan, content: { application/json: { schema: { $ref: '#/components/schemas/OptimizeResult' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { description: Unsafe plan. Nothing was saved. Code ROUTE_INCOMPATIBLE with violations in details., content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/v1/routes/comparison:
+    get:
+      summary: Fixed baseline against the current plan. Modeled estimates, never measured results.
+      parameters: [{ name: diesel_price_jod_per_l, in: query, schema: { type: number, minimum: 0.1, maximum: 5 } }]
+      responses:
+        '200': { description: Comparison, content: { application/json: { schema: { $ref: '#/components/schemas/Comparison' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/v1/driver/stops/{id}/confirm:
+    post:
+      summary: Confirm a pickup. Never changes a hardware reading.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Csrf' }]
+      responses: &driverResponses
+        '200': { description: Done, content: { application/json: { schema: { type: object, required: [ok], properties: { ok: { const: true } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/driver/stops/{id}/exception:
+    post:
+      summary: Report a missed pickup. The container stays flagged for the manager.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Csrf' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [reason], properties: { reason: { $ref: '#/components/schemas/PickupException' } } } } } }
+      responses: *driverResponses
+  /api/v1/driver/vehicles/{id}/unload:
+    post:
+      summary: Record an unload at the depot. Load returns to zero. The route closes if every stop is done.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Csrf' }]
+      responses: *driverResponses
+  /api/v1/admin/calibration/{containerId}:
+    post:
+      summary: Set the empty and full distances.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContainerId' }, { $ref: '#/components/parameters/Csrf' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [empty_mm, full_mm], properties: { empty_mm: { type: integer, minimum: 1, maximum: 4000 }, full_mm: { type: integer, minimum: 0, maximum: 4000 } } } } } }
+      responses: &adminResponses
+        '200': { description: Done, content: { application/json: { schema: { type: object, required: [ok], properties: { ok: { const: true } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /api/v1/admin/tare/{containerId}:
+    post:
+      summary: Make the latest raw hardware weight the new zero.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/ContainerId' }, { $ref: '#/components/parameters/Csrf' }]
+      responses: *adminResponses
+  /api/v1/admin/replay-mode:
+    post:
+      summary: Turn REPLAY_FALLBACK on or off for BIN-01. An amber banner is always shown while it is on.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody: &enabledBody { required: true, content: { application/json: { schema: { type: object, required: [enabled], properties: { enabled: { type: boolean } } } } } }
+      responses: *adminResponses
+  /api/v1/admin/simulator:
+    post:
+      summary: Pause or resume the simulated fleet.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody: *enabledBody
+      responses: *adminResponses
+  /api/v1/admin/demo-reset:
+    post:
+      summary: Return simulated containers, loads and routes to the starting story. BIN-01 readings are not touched.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      responses: *adminResponses
+  /api/v1/admin/settings:
+    post:
+      summary: Change diesel price, driver hourly cost or planning horizon.
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              additionalProperties: false
+              properties:
+                diesel_price_jod_per_l: { type: number, minimum: 0.1, maximum: 5 }
+                driver_hourly_jod: { type: number, minimum: 0, maximum: 100 }
+                planning_horizon_hours: { type: number, minimum: 1, maximum: 48 }
+      responses: *adminResponses
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: waffirha_session }
+    deviceKey: { type: apiKey, in: header, name: X-Device-Key }
+  parameters:
+    Csrf: { name: X-Requested-With, in: header, required: true, schema: { const: Waffirha } }
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+    ContainerId: { name: containerId, in: path, required: true, schema: { type: string } }
+  responses:
+    BadRequest: { description: Invalid input, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Unauthorized: { description: Missing or invalid credentials, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Forbidden: { description: Role, ownership or CSRF check failed, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    NotFound: { description: No such item, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Conflict: { description: Already completed or replaced by a newer route, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    TooLarge: { description: Body over the limit, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Unprocessable: { description: Valid JSON that breaks a rule, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    TooMany: { description: Rate limited, headers: { Retry-After: { schema: { type: integer } } }, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Unavailable: { description: Road matrix is missing, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  schemas:
+    WasteStream: { type: string, enum: [ORGANIC, CARDBOARD, PLASTIC_METAL, GENERAL] }
+    DataSource: { type: string, enum: [HARDWARE_LIVE, SIMULATED, REPLAY_FALLBACK] }
+    ConditionState: { type: string, enum: [NORMAL, HIGH_FILL, HIGH_WEIGHT, COLLECTION_REQUIRED, POSSIBLE_OVERFLOW, SENSOR_OBSTRUCTION, INVALID_READING, STALE_TELEMETRY, SUSPECTED_DEVICE_FAILURE, CONFLICTING_MEASUREMENTS] }
+    PickupException: { type: string, enum: [BLOCKED_ACCESS, OVERWEIGHT, CONTAMINATED_STREAM, BIN_MISSING] }
+    SolverSource: { type: string, enum: [ORS_VROOM, CACHED_2OPT] }
+    Confidence: { type: string, enum: [HIGH, MEDIUM, LOW] }
+    Error:
+      type: object
+      required: [error]
+      properties: { error: { type: object, required: [code, message], properties: { code: { type: string }, message: { type: string }, details: {} } } }
+    TelemetryPacket:
+      type: object
+      required: [device_id, seq, raw_distance_mm, weight_kg, rssi_dbm, uptime_s, free_heap_bytes, sensor_status]
+      properties:
+        device_id: { type: string, maxLength: 64 }
+        seq: { type: integer, minimum: 0 }
+        raw_distance_mm: { type: [integer, 'null'], minimum: 0, maximum: 65535 }
+        weight_kg: { type: [number, 'null'], minimum: -100, maximum: 100 }
+        rssi_dbm: { type: integer, minimum: -127, maximum: 0 }
+        uptime_s: { type: integer, minimum: 0 }
+        free_heap_bytes: { type: integer, minimum: 0 }
+        sensor_status:
+          type: object
+          required: [tof, loadcell]
+          properties: { tof: { type: string, enum: [OK, TOF_TIMEOUT, TOF_OUT_OF_RANGE] }, loadcell: { type: string, enum: [OK, HX711_TIMEOUT] } }
+    TelemetryAck:
+      type: object
+      required: [accepted, container_id, fill_percent, condition_state, trigger_collection, server_time]
+      properties:
+        accepted: { const: true }
+        container_id: { type: string }
+        fill_percent: { type: [number, 'null'] }
+        condition_state: { $ref: '#/components/schemas/ConditionState' }
+        trigger_collection: { type: boolean }
+        server_time: { type: string, format: date-time }
+    Me:
+      type: object
+      required: [role, actor_id, vehicle_id, expires_at]
+      properties: { role: { type: string, enum: [VIEWER, DRIVER, ADMIN] }, actor_id: { type: [string, 'null'] }, vehicle_id: { type: [string, 'null'] }, expires_at: { type: [string, 'null'] } }
+    Reading:
+      type: object
+      properties: { received_at: { type: string }, fill_percent: { type: [number, 'null'] }, weight_kg: { type: [number, 'null'] }, data_source: { $ref: '#/components/schemas/DataSource' } }
+    Container:
+      type: object
+      required: [container_id, waste_stream, condition_state, collection_required, data_source, confidence, is_hardware_bound, health]
+      properties:
+        container_id: { type: string }
+        name_en: { type: string }
+        name_ar: { type: string }
+        zone: { type: string }
+        lat: { type: number }
+        lng: { type: number }
+        location_note: { type: [string, 'null'] }
+        waste_stream: { $ref: '#/components/schemas/WasteStream' }
+        is_hardware_bound: { type: boolean }
+        data_source: { oneOf: [{ $ref: '#/components/schemas/DataSource' }, { type: 'null' }] }
+        fill_percent: { type: [number, 'null'] }
+        weight_kg: { type: [number, 'null'] }
+        condition_state: { $ref: '#/components/schemas/ConditionState' }
+        collection_required: { type: boolean }
+        trigger_reasons: { type: array, items: { type: string, enum: [VOLUME, WEIGHT, FORECAST, HYGIENE] } }
+        priority: { type: [integer, 'null'] }
+        confidence: { $ref: '#/components/schemas/Confidence' }
+        follow_up_exception: { oneOf: [{ $ref: '#/components/schemas/PickupException' }, { type: 'null' }] }
+        health: { type: [string, 'null'], enum: [ONLINE, DELAYED, OFFLINE, null] }
+        rssi_dbm: { type: [integer, 'null'] }
+        eta_status: { type: string, enum: [OK, STABLE, INSUFFICIENT_DATA, STALE_DATA] }
+        eta_hours_to_full: { type: [number, 'null'] }
+    Route:
+      type: object
+      required: [route_id, run_id, vehicle_id, status, solver_source, geometry_quality, stops]
+      properties:
+        route_id: { type: integer }
+        run_id: { type: string, format: uuid }
+        vehicle_id: { type: string }
+        status: { type: string, enum: [ACTIVE, SUPERSEDED, COMPLETED] }
+        total_distance_km: { type: number }
+        solver_source: { $ref: '#/components/schemas/SolverSource' }
+        geometry_quality: { type: string, enum: [ROAD, DEGRADED_GEOMETRY] }
+        stops: { type: array, items: { type: object } }
+    OptimizeResult:
+      type: object
+      required: [run_id, solver_source, routes, unassigned]
+      properties:
+        run_id: { type: string, format: uuid }
+        solver_source: { $ref: '#/components/schemas/SolverSource' }
+        fallback_reason: { type: [string, 'null'] }
+        routes: { type: array, items: { $ref: '#/components/schemas/Route' } }
+        unassigned: { type: array, items: { type: object, required: [container_id, reason], properties: { container_id: { type: string }, reason: { type: string, enum: [NO_COMPATIBLE_VEHICLE, CAPACITY] } } } }
+    Comparison:
+      type: object
+      required: [label, baseline, optimized, savings, unserved_container_ids]
+      properties:
+        label: { const: Modeled Amman Road-Network Estimate }
+        baseline: { type: object }
+        optimized: { type: [object, 'null'] }
+        baseline_best_order_km: { type: number }
+        savings: { type: [object, 'null'] }
+        unserved_container_ids: { type: array, items: { type: string } }
+    Snapshot:
+      type: object
+      required: [contract_version, server_time, role, replay_mode, simulator_running, settings, containers, alerts, routes, vehicles]
+      properties:
+        contract_version: { const: 1.0.0 }
+        server_time: { type: string, format: date-time }
+        role: { type: string }
+        replay_mode: { type: boolean }
+        replay_source: { type: [string, 'null'], enum: [RECORDED_HARDWARE, SCRIPTED_SAMPLE, null] }
+        simulator_running: { type: boolean }
+        settings: { type: object }
+        containers: { type: array, items: { $ref: '#/components/schemas/Container' } }
+        alerts: { type: array, items: { type: object } }
+        routes: { type: array, items: { $ref: '#/components/schemas/Route' } }
+        vehicles: { type: array, items: { type: object } }
