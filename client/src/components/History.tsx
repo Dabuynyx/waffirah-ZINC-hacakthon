@@ -16,7 +16,7 @@ export function History({ id, threshold, version }: { id: string; threshold: num
   return <figure dir="ltr">
     <figcaption className="mb-1 flex justify-between gap-2 text-sm text-muted"><span>{t("history")}</span><span className="tabular-nums text-ink">{clock(at)} · {fmt(points[at].fill_percent)}%</span></figcaption>
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full touch-none" role="img" aria-label={`${t("history")}: ${fmt(points[0].fill_percent)}% → ${fmt(points[end].fill_percent)}%`} onPointerMove={move} onPointerLeave={() => setHover(null)}>
-      <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#dbe4df" /><line x1={P} x2={W - P} y1={y(threshold)} y2={y(threshold)} stroke="#55665e" strokeDasharray="4 4" /><text x={P} y={y(threshold) - 4} fontSize="10" fill="#55665e">{t("threshold")} {fmt(threshold)}%</text>
+      <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#dbe4df" /><line x1={P} x2={W - P} y1={y(threshold)} y2={y(threshold)} stroke="#55665e" strokeDasharray="4 4" /><text x={P} y={y(threshold) + 12} fontSize="10" fill="#55665e">{t("threshold")} {fmt(threshold)}%</text>
       <polyline fill="none" stroke="#0b5a42" strokeWidth="2" strokeLinejoin="round" points={points.map((p, i) => `${x(i)},${y(p.fill_percent!)}`).join(" ")} />
       {hover !== null && <line x1={x(at)} x2={x(at)} y1={P} y2={H - P} stroke="#55665e" />}<circle cx={x(at)} cy={y(points[at].fill_percent!)} r="4" fill="#0b5a42" stroke="#fff" strokeWidth="2" />
     </svg>

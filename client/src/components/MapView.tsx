@@ -4,7 +4,9 @@ import type { Comparison, Container, Route, RouteLeg } from "../../../shared/con
 import { useLang } from "../i18n";
 import { decodePolyline, provenance, STREAM } from "../lib/view";
 
-export const TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+// OpenStreetMap standard tiles: fine for a demo or small pilot, not for heavy traffic (operations.osmfoundation.org/policies/tiles).
+// CARTO tiles now need an API key. The server's img-src policy must allow whichever host is used here.
+export const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 interface Props { containers: Container[]; routes: Route[]; fixed: Comparison["baseline"]["routes"] | null; showPlan: boolean; selected: string | null; onSelect: (id: string) => void; now: number }
 export function MapView({ containers, routes, fixed, showPlan, selected, onSelect, now }: Props) {
   const { t, lang } = useLang(), box = useRef<HTMLDivElement>(null), map = useRef<L.Map | null>(null), pins = useRef<L.LayerGroup | null>(null), lines = useRef<L.LayerGroup | null>(null), fitted = useRef(false);
@@ -13,7 +15,7 @@ export function MapView({ containers, routes, fixed, showPlan, selected, onSelec
     const m = L.map(box.current!, { zoomControl: false, center: [31.96, 35.88], zoom: 12, scrollWheelZoom: true }); map.current = m;
     L.control.zoom({ position: "bottomright" }).addTo(m);
     let failed = 0;
-    const tiles = L.tileLayer(TILE_URL, { subdomains: "abcd", maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' });
+    const tiles = L.tileLayer(TILE_URL, { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
     tiles.on("tileload", () => { failed = 0; setNoTiles(false); }); tiles.on("tileerror", () => { if (++failed >= 3) setNoTiles(true); });
     tiles.addTo(m); lines.current = L.layerGroup().addTo(m); pins.current = L.layerGroup().addTo(m);
     const ro = new ResizeObserver(() => m.invalidateSize()); ro.observe(box.current!);
@@ -31,7 +33,7 @@ export function MapView({ containers, routes, fixed, showPlan, selected, onSelec
       if (noTiles) m.bindTooltip(c.container_id, { permanent: true, direction: "bottom", offset: [0, 12] });
       g.addLayer(m);
     }
-    if (!fitted.current && containers.length) { map.current!.fitBounds(L.latLngBounds(containers.map((c) => [c.lat, c.lng])), { padding: [28, 28] }); fitted.current = true; }
+    if (!fitted.current && containers.length) { map.current!.fitBounds(L.latLngBounds(containers.map((c) => [c.lat, c.lng])), { padding: [44, 44] }); fitted.current = true; }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [look, selected, lang, noTiles]);
   const version = routes.map((r) => `${r.route_id}:${r.stops.map((s) => !!s.picked_up_at)}`).join() + showPlan + (fixed?.map((f) => f.distance_km).join() ?? "");

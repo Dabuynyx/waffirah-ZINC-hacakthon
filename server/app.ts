@@ -35,7 +35,7 @@ export async function createApp(cfg: Config, db: Db, now: () => number = Date.no
   app.use(helmet({
     contentSecurityPolicy: { directives: {
       defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"], connectSrc: ["'self'"], fontSrc: ["'self'"], objectSrc: ["'none'"],
-      imgSrc: ["'self'", "data:", "https://*.basemaps.cartocdn.com"], frameAncestors: ["'self'", "https://replit.com", "https://*.replit.com"], upgradeInsecureRequests: cfg.production ? [] : null,
+      imgSrc: ["'self'", "data:", "https://tile.openstreetmap.org"], frameAncestors: ["'self'", "https://replit.com", "https://*.replit.com"], upgradeInsecureRequests: cfg.production ? [] : null,
     } },
     frameguard: false, referrerPolicy: { policy: "strict-origin-when-cross-origin" }, strictTransportSecurity: cfg.production,
   }));
