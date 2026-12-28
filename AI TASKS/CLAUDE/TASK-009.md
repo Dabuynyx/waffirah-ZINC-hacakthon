@@ -4,7 +4,7 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Replit *(UI Polish & Post-Fix Live Verification)*  
 **Priority:** MEDIUM  
-**Status:** READY  
+**Status:** REVIEW  
 **Created:** `2026-12-26`  
 **Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run)*  
 **Dependencies:**  
@@ -58,15 +58,15 @@ Keep regression logic ~40 lines pure and deterministic, resetting the trend wind
 
 ## 9. Handover
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
-1. **Task ID and final status:**
-2. **Exact files created, modified, or deleted:**
-3. **GitHub branch and commit hash:**
-4. **Specification or contract version used:**
-5. **Tests executed and their actual results:**
-6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
-7. **Known limitations and unresolved issues:**
-8. **External dependencies and configuration required:**
-9. **Remaining work and recommended next task:**
+1. **Task ID and final status:** `CLAUDE/TASK-009`: `REVIEW`
+2. **Exact files created, modified, or deleted:** `server/forecast/eta.ts`, `server/containers.ts`, `client/src/components/History.tsx`, `tests/forecast.test.ts`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+4. **Specification or contract version used:** `v1.0.0`
+5. **Tests executed and their actual results:** Covers too few samples, reset after pickup, noise, stable bins, stale data and weight filling first. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. The first 156 also passed in a Replit workspace against its PostgreSQL 16.10.
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 2 and 3 passed. Must-Pass 1 does not apply yet: no user testing has taken place. Graceful 1 and 2 passed. Optional 1 passed.
+7. **Known limitations and unresolved issues:** Forecasts were checked only on simulated data.
+8. **External dependencies and configuration required:** none
+9. **Remaining work and recommended next task:** User testing (`docs/08`)
 
 ## 10. Final Review
 *(Reserved for Antigravity — do not edit.)*

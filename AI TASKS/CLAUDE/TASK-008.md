@@ -4,7 +4,7 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Replit *(Live Preview, Visual/Mobile Polish & Independent UX Review)*  
 **Priority:** CRITICAL  
-**Status:** READY  
+**Status:** REVIEW  
 **Created:** `2026-12-26`  
 **Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run)*  
 **Dependencies:**  
@@ -73,15 +73,15 @@ Separate data/API hooks (`hooks/useTelemetryStream.ts`, `hooks/useRoutes.ts`, `h
 
 ## 9. Handover
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
-1. **Task ID and final status:**
-2. **Exact files created, modified, or deleted:**
-3. **GitHub branch and commit hash:**
-4. **Specification or contract version used:**
-5. **Tests executed and their actual results:**
-6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
-7. **Known limitations and unresolved issues:**
-8. **External dependencies and configuration required:**
-9. **Remaining work and recommended next task:**
+1. **Task ID and final status:** `CLAUDE/TASK-008`: `REVIEW`
+2. **Exact files created, modified, or deleted:** `client/`, `vite.config.ts`, `tests/client.test.tsx`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+4. **Specification or contract version used:** `v1.0.0`
+5. **Tests executed and their actual results:** Checked by hand in a browser on the production build: dashboard at 1280x800, and dashboard and driver app at 375x812 with no sideways scrolling. Driver login, confirm and unload, Arabic, savings, the replay banner, and BIN-01 going LIVE, DELAYED, then OFFLINE (packets sent with `curl`, not a device). The 5-second fallback, session expiry and missed pickup are covered by automated tests. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. The first 156 also passed in a Replit workspace against its PostgreSQL 16.10.
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 5 passed. Graceful 1 and 3 passed in automated tests. Graceful 2 passed in a browser: with map images blocked, pins and roads stay, and the images return afterwards. Optional 1 passed.
+7. **Known limitations and unresolved issues:** CARTO tiles now show an "API KEY REQUIRED" watermark, so the map uses OpenStreetMap tiles, which are for light use only. The driver app can be added to a home screen but does not work offline. Not tested on a real phone, and the Arabic has not been reviewed by a native speaker.
+8. **External dependencies and configuration required:** none
+9. **Remaining work and recommended next task:** REPLIT/TASK-003 and `docs/08` user tests
 
 ## 10. Final Review
 *(Reserved for Antigravity — do not edit.)*

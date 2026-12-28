@@ -4,7 +4,7 @@
 **Owner:** Claude  
 **Supporting Agent:** Antigravity  
 **Priority:** CRITICAL  
-**Status:** READY  
+**Status:** REVIEW  
 **Created:** `2026-12-26`  
 **Contract Version:** Target Baseline `v1.0.0` — **Self-locked upon completing `TASK-001` (proceed directly to `TASK-002`–`009` in the same run)**  
 **Dependencies:**  
@@ -82,15 +82,15 @@ Use consistent `snake_case` across SQL and JSON payloads for zero translation dr
 
 ## 9. Handover
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
-1. **Task ID and final status:**
-2. **Exact files created, modified, or deleted:**
-3. **GitHub branch and commit hash:**
-4. **Specification or contract version used:**
-5. **Tests executed and their actual results:**
-6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
-7. **Known limitations and unresolved issues:**
-8. **External dependencies and configuration required:**
-9. **Remaining work and recommended next task:**
+1. **Task ID and final status:** `CLAUDE/TASK-001`: `REVIEW`
+2. **Exact files created, modified, or deleted:** `specs/database-schema.sql`, `specs/openapi-v1.yaml`, `specs/telemetry-state-machine.md`, `shared/contract.ts`, `tests/specs.test.ts`, `tests/state-machine.test.ts`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
+4. **Specification or contract version used:** `v1.0.0`
+5. **Tests executed and their actual results:** All `$ref`s resolve. Database enums, OpenAPI and TypeScript match. Documented and served endpoints match exactly. All 20 state vectors pass. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. The first 156 also passed in a Replit workspace against its PostgreSQL 16.10.
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 5 passed. Graceful 1 and 2 passed.
+7. **Known limitations and unresolved issues:** `v1.0.0` is self-locked under the single-run override. Antigravity has not reviewed it.
+8. **External dependencies and configuration required:** none
+9. **Remaining work and recommended next task:** Antigravity contract review
 
 ## 10. Final Review
 *(Reserved for Antigravity — do not edit.)*
