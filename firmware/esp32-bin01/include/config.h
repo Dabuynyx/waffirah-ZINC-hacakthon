@@ -1,4 +1,5 @@
 #pragma once
+#include <stdint.h>
 // Sensor choice. platformio.ini can override these.
 #define FILL_VL53L0X 1
 #define FILL_VL53L1X 2
