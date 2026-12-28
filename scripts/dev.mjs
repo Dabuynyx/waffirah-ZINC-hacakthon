@@ -11,7 +11,8 @@ if (!process.env.DATABASE_URL) {
   if (!existsSync(".data/pg/PG_VERSION")) await pg.initialise();
   await pg.start(); process.env.DATABASE_URL = `postgresql://waffirha:local-only@127.0.0.1:${port}/postgres`;
 }
-const run = (...args) => spawn(process.execPath, args, { stdio: "inherit", env: { ...process.env, PORT: "3000" } });
+// The API stays on this machine. Pages and devices reach it through Vite on port 5173, so a host such as Replit shows only that port.
+const run = (...args) => spawn(process.execPath, args, { stdio: "inherit", env: { ...process.env, PORT: "3000", API_HOST: "127.0.0.1" } });
 const children = process.argv.includes("--production") ? [spawn(process.execPath, ["dist/server.js"], { stdio: "inherit", env: { ...process.env, NODE_ENV: "production" } })] : [run("node_modules/tsx/dist/cli.mjs", "watch", "server/index.ts")];
 let stopping = false;
 const stop = async () => { if (stopping) return; stopping = true; children.forEach((c) => c.kill()); await pg?.stop(); process.exit(0); };

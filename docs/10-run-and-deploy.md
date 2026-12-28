@@ -18,6 +18,7 @@ npm run dev
 | `npm test` | all tests, against a temporary real PostgreSQL |
 | `npm run typecheck` and `npm run build` | type check, production build |
 | `npm run dev -- --production` | runs the production build on port 3000 with the private database. Build first |
+| `npm run check:dev` | with `npm run dev` running: checks login, roles, telemetry and live updates. It adds one test reading to BIN-01 and replans the routes |
 | `npm run firmware:test` | firmware logic tests. Needs Docker |
 | `npm run secrets:generate` | prints a new set of secrets |
 

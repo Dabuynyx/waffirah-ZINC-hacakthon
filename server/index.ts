@@ -5,7 +5,7 @@ import { seed } from "./db/seed";
 const cfg = loadConfig(), db = createPool(cfg.databaseUrl);
 await migrate(db); await seed(db, cfg.deviceKeyHash);
 const a = await createApp(cfg, db);
-const server = a.app.listen(cfg.port, "0.0.0.0", () => log("listening", { port: cfg.port }));
+const server = a.app.listen(cfg.port, process.env.API_HOST || "0.0.0.0", () => log("listening", { port: cfg.port }));
 await a.start();
 if (!cfg.adminPinHash || !cfg.driverPinHash) log("login_disabled", { reason: "ADMIN_PIN_HASH or DRIVER_PIN_HASH is empty" });
 let closing = false;

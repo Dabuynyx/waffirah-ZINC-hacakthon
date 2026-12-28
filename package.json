@@ -16,6 +16,7 @@
     "db:seed": "tsx scripts/migrate.ts --seed",
     "secrets:generate": "node scripts/generate-secrets.mjs",
     "routes:precache": "tsx scripts/precache-ors.ts",
+    "check:dev": "node scripts/check-dev.mjs",
     "firmware:test": "tar -cf - -C firmware/esp32-bin01 src/core test | docker run --rm -i gcc:13 sh -c \"mkdir /w && cd /w && tar -xf - && sh test/run_host_tests.sh\""
   },
   "dependencies": {
