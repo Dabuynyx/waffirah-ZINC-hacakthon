@@ -18,6 +18,8 @@ DEVICE_BIN01_KEY_HASH=${createHash("sha256").update(`${salt}:${key}`).digest("he
 SIMULATOR_ENABLED=true
 `;
 }
+/** Hosts such as Replit set SESSION_SECRET themselves, so that alone does not mean the app is configured. */
+export const needsEnv = (env) => !env.SESSION_SECRET || !env.DEVICE_KEY_SALT;
 export function writeEnv() { if (existsSync(".env")) return false; writeFileSync(".env", make(), { mode: 0o600 }); return true; }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes("--write")) console.log(writeEnv() ? "Wrote .env" : ".env already exists, so nothing was changed"); else console.log(make());

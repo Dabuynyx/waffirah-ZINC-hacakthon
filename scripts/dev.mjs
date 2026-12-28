@@ -1,8 +1,8 @@
 // One command for development. Uses DATABASE_URL if set. Otherwise starts a private PostgreSQL in .data/.
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { writeEnv } from "./generate-secrets.mjs";
-if (!process.env.SESSION_SECRET) { if (writeEnv()) console.log("Created .env with new development secrets. The PINs are at the top of that file."); process.loadEnvFile(".env"); }
+import { needsEnv, writeEnv } from "./generate-secrets.mjs";
+if (needsEnv(process.env)) { if (writeEnv()) console.log("Created .env with new development secrets. The PINs are at the top of that file."); process.loadEnvFile(".env"); }
 let pg = null;
 if (!process.env.DATABASE_URL) {
   const { default: Embedded } = await import("embedded-postgres");

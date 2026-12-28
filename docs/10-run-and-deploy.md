@@ -32,7 +32,8 @@ npm run dev
    | Name | Required |
    | :-- | :-- |
    | `DATABASE_URL` | yes, set by Replit |
-   | `SESSION_SECRET`, `DEVICE_KEY_SALT` | yes. The app refuses to start without them |
+   | `SESSION_SECRET` | yes. Replit sets one in the workspace. Check that the deployment has one too |
+   | `DEVICE_KEY_SALT` | yes. The app refuses to start without it |
    | `ADMIN_PIN_HASH`, `DRIVER_PIN_HASH` | yes. Without one, that role cannot log in |
    | `DEVICE_BIN01_KEY_HASH` | for the ESP32. Without it, telemetry gets 401 |
    | `ORS_API_KEY` | no. Without it, routing uses the cached road data |
