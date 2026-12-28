@@ -4,6 +4,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../client/src/i18n";
 import { decodePolyline, provenance } from "../client/src/lib/view";
 import { useTelemetryStream } from "../client/src/hooks/useTelemetryStream";
+import L from "leaflet";
+import { MapView } from "../client/src/components/MapView";
 import { Driver } from "../client/src/pages/Driver";
 import cache from "../data/amman-road-cache.json";
 
@@ -43,3 +45,10 @@ it("driver page: confirm and missed pickup use the documented endpoints with the
   expect(Object.keys(localStorage)).toEqual(["lang"]); fireEvent.click(screen.getByText("العربية")); expect(document.documentElement.dir).toBe("rtl"); expect(screen.getByText("مقهى")).toBeTruthy();
 });
 it("asks for login again when the session ends mid-shift", async () => { render(<LanguageProvider><Driver /></LanguageProvider>); await screen.findByText("Confirm pickup"); role = "VIEWER"; act(() => FakeES.all.at(-1)!.l.auth_expired({ data: "{}" })); expect(await screen.findByText(/Your session ended/)).toBeTruthy(); });
+it("map keeps Leaflet's classes when images fail and come back", () => {
+  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} }); const make = vi.spyOn(L, "tileLayer");
+  render(<LanguageProvider><MapView containers={[]} routes={[]} fixed={null} showPlan selected={null} onSelect={() => {}} now={T} /></LanguageProvider>);
+  const box = screen.getByRole("region"), tiles = make.mock.results[0].value as L.TileLayer; make.mockRestore(); expect(box.className).toContain("leaflet-container");
+  act(() => { for (let i = 0; i < 3; i++) tiles.fire("tileerror"); }); expect(screen.getByRole("status").textContent).toContain("Map images are unavailable"); expect(box.className).toContain("leaflet-container");
+  act(() => { tiles.fire("tileload"); }); expect(screen.queryByRole("status")).toBeNull(); expect(box.className).toContain("leaflet-container");
+});

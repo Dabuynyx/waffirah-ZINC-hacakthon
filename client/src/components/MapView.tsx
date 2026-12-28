@@ -14,7 +14,7 @@ export function MapView({ containers, routes, fixed, showPlan, selected, onSelec
   useEffect(() => {
     const m = L.map(box.current!, { zoomControl: false, center: [31.96, 35.88], zoom: 12, scrollWheelZoom: true }); map.current = m;
     L.control.zoom({ position: "bottomright" }).addTo(m);
-    let failed = 0;
+    let failed = 0; // Leaflet adds its own classes to this element, so its className must never change.
     const tiles = L.tileLayer(TILE_URL, { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
     tiles.on("tileload", () => { failed = 0; setNoTiles(false); }); tiles.on("tileerror", () => { if (++failed >= 3) setNoTiles(true); });
     tiles.addTo(m); lines.current = L.layerGroup().addTo(m); pins.current = L.layerGroup().addTo(m);
@@ -51,7 +51,7 @@ export function MapView({ containers, routes, fixed, showPlan, selected, onSelec
   }, [version, lang]);
   const missing = showPlan && routes.some((r) => r.geometry_quality === "DEGRADED_GEOMETRY");
   return <div className="relative h-full">
-    <div ref={box} dir="ltr" role="region" aria-label={t("map")} className={`map h-full w-full ${noTiles ? "no-tiles" : ""}`} />
+    <div ref={box} dir="ltr" role="region" aria-label={t("map")} data-no-tiles={noTiles || undefined} className="map h-full w-full" />
     {(noTiles || missing) && <p role="status" className="absolute inset-x-3 top-3 z-[500] rounded-lg bg-white/95 px-3 py-2 text-sm shadow">{t(noTiles ? "map_fallback" : "missing_road")}</p>}
   </div>;
 }

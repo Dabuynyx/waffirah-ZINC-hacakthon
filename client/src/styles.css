@@ -20,7 +20,7 @@
 }
 /* The map stays usable without tiles: pins and roads over a plain grid. */
 .map { background: #eaf0ed; }
-.map.no-tiles { background-image: linear-gradient(#d3ded8 1px, transparent 1px), linear-gradient(90deg, #d3ded8 1px, transparent 1px); background-size: 40px 40px; }
+.map[data-no-tiles] { background-image: linear-gradient(#d3ded8 1px, transparent 1px), linear-gradient(90deg, #d3ded8 1px, transparent 1px); background-size: 40px 40px; }
 .leaflet-tile-pane { filter: grayscale(.75) brightness(1.08) contrast(.85); }
 .leaflet-container { font: inherit; z-index: 0; }
 .pin { display: grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 700; font-size: 13px; border: 2px solid #fff; box-shadow: 0 1px 3px #0006; }
