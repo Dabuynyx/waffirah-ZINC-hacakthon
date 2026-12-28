@@ -1,0 +1,2 @@
+# Same line endings on every system. Tests and shell scripts depend on it.
+* text=auto eol=lf
