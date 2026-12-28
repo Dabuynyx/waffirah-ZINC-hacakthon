@@ -4,9 +4,11 @@ Zero-dependency stdio MCP server for connecting Gemini (or any MCP client) to th
 
 ## Tools
 
-- `list_bins` — `GET /api/v1/bins` (optional `status`: `all` | `overflow` | `due` | `ok`)
-- `get_bin` — `GET /api/v1/bins/:id` (`bin_id`, e.g. `BIN-01`)
-- `optimize_route` — `POST /api/v1/routes/optimize` (optional `waste_stream`)
+- `list_bins`: `GET /api/v1/containers` (optional `status`: `all`, `overflow`, `due`, `ok`, filtered here)
+- `get_bin`: `GET /api/v1/containers/:id` (`bin_id`, for example `BIN-01`)
+- `optimize_route`: logs in, then `POST /api/v1/routes/optimize`. **It replaces the active routes.**
+
+Reading needs no login. Leave `WAFFIRHA_ADMIN_PIN` empty to keep the server read-only.
 
 ## Config
 
@@ -20,7 +22,7 @@ Add to your MCP config (e.g. Antigravity / Gemini CLI):
       "args": ["/absolute/path/to/mcp/server.mjs"],
       "env": {
         "WAFFIRHA_API_URL": "http://localhost:3000",
-        "WAFFIRHA_API_KEY": ""
+        "WAFFIRHA_ADMIN_PIN": ""
       }
     }
   }

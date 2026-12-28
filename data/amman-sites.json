@@ -1,0 +1,26 @@
+{
+  "note": "Approximate public landmarks looked up on OpenStreetMap, then snapped to the nearest drivable road by scripts/build-road-cache.mjs. Every pin still needs a human check before a pitch.",
+  "verification": "PLACEHOLDER_VERIFY_ON_OSM_DAY1",
+  "sites": [
+    {"id":"DEPOT-01","lat":31.9850,"lng":35.9030},
+    {"id":"DEPOT-02","lat":31.8787,"lng":36.0043},
+    {"id":"BIN-01","lat":31.9724,"lng":35.8340},
+    {"id":"BIN-02","lat":31.9705,"lng":35.8352},
+    {"id":"BIN-03","lat":32.0119,"lng":35.8709},
+    {"id":"BIN-04","lat":32.0143,"lng":35.8760},
+    {"id":"BIN-05","lat":32.0128,"lng":35.8738},
+    {"id":"BIN-06","lat":31.9651,"lng":35.9060},
+    {"id":"BIN-07","lat":31.9636,"lng":35.9083},
+    {"id":"BIN-08","lat":31.9627,"lng":35.9092},
+    {"id":"BIN-09","lat":31.9735,"lng":35.8480},
+    {"id":"BIN-10","lat":31.9690,"lng":35.8560},
+    {"id":"BIN-11","lat":31.9412,"lng":35.8881},
+    {"id":"BIN-12","lat":31.9420,"lng":35.8870},
+    {"id":"BIN-13","lat":31.9805,"lng":35.8380},
+    {"id":"BIN-14","lat":31.9860,"lng":35.8330},
+    {"id":"BIN-15","lat":31.9947,"lng":35.8303},
+    {"id":"BIN-16","lat":31.9566,"lng":35.8608},
+    {"id":"BIN-17","lat":31.9495,"lng":35.9261},
+    {"id":"BIN-18","lat":31.9580,"lng":35.8480}
+  ]
+}

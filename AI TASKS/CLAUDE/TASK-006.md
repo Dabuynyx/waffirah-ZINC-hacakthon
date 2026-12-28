@@ -4,7 +4,7 @@
 **Owner:** Claude *(Primary Builder)*  
 **Supporting Agent:** Replit *(Secrets, Live Preview & Integration Testing)*  
 **Priority:** CRITICAL  
-**Status:** READY  
+**Status:** REVIEW  
 **Created:** `2026-12-26`  
 **Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` & `TASK-002` from the same run)*  
 **Dependencies:**  
@@ -68,15 +68,15 @@ Keep `CACHED_2OPT`, `validateRouteCompatibility()`, and the ROI calculator as pu
 
 ## 9. Handover
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
-1. **Task ID and final status:**
-2. **Exact files created, modified, or deleted:**
-3. **GitHub branch and commit hash:**
-4. **Specification or contract version used:**
-5. **Tests executed and their actual results:**
-6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
-7. **Known limitations and unresolved issues:**
-8. **External dependencies and configuration required:**
-9. **Remaining work and recommended next task:**
+1. **Task ID and final status:** `CLAUDE/TASK-006`: `REVIEW`
+2. **Exact files created, modified, or deleted:** `server/routing/`, `shared/roi.ts`, `tests/routing-core.test.ts`, `tests/routing-api.test.ts`, `tests/roi.test.ts`, `scripts/precache-ors.ts`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
+4. **Specification or contract version used:** `v1.0.0`
+5. **Tests executed and their actual results:** A mock ORS that hangs, returns 403, returns garbage or drops a stop always leads to `CACHED_2OPT` in under 3.5 s. Unsafe plans return 422 and save nothing, with and without ORS. ROI matches `docs/05`. The built client contains no ORS key name. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 4 passed. Graceful 1 and 2 passed. Optional 1 not done.
+7. **Known limitations and unresolved issues:** **The real ORS service was never called.** Demo result: 132.0 km for the fixed schedule, 80.8 km planned. The fixed schedule visits bins in ID order. In its best order it would need 98.9 km, and the app shows that number too. Everything is a modeled estimate.
+8. **External dependencies and configuration required:** optional `ORS_API_KEY`
+9. **Remaining work and recommended next task:** One live check with a real ORS key
 
 ## 10. Final Review
 *(Reserved for Antigravity — do not edit.)*

@@ -4,7 +4,7 @@
 **Owner:** Claude  
 **Supporting Agent:** Antigravity  
 **Priority:** HIGH  
-**Status:** READY  
+**Status:** REVIEW  
 **Created:** `2026-12-26`  
 **Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` from the same run — do not wait for external approval)*  
 **Dependencies:**  
@@ -76,15 +76,15 @@ Check `ArduinoJson` static doc + `mbedTLS` memory budget so free heap stays comf
 
 ## 9. Handover
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
-1. **Task ID and final status:**
-2. **Exact files created, modified, or deleted:**
-3. **GitHub branch and commit hash:**
-4. **Specification or contract version used:**
-5. **Tests executed and their actual results:**
-6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
-7. **Known limitations and unresolved issues:**
-8. **External dependencies and configuration required:**
-9. **Remaining work and recommended next task:**
+1. **Task ID and final status:** `CLAUDE/TASK-003`: `REVIEW`
+2. **Exact files created, modified, or deleted:** `specs/esp32-firmware-architecture.md`, `specs/sensor-filtering-test-vectors.json`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
+4. **Specification or contract version used:** `v1.0.0`
+5. **Tests executed and their actual results:** All 13 filter vectors pass in the C++ host tests. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 5 passed as a specification. Graceful 1 and 2 passed as a specification.
+7. **Known limitations and unresolved issues:** **No hardware was bought or tested.** The vectors are synthetic.
+8. **External dependencies and configuration required:** hardware from `docs/02`
+9. **Remaining work and recommended next task:** TASK-007
 
 ## 10. Final Review
 *(Reserved for Antigravity — do not edit.)*

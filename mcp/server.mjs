@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Zero-dependency stdio MCP server for WAFFIRHA.
-// Set WAFFIRHA_API_URL (default: http://localhost:3000) and optional WAFFIRHA_API_KEY.
+// Set WAFFIRHA_API_URL (default: http://localhost:3000). Set WAFFIRHA_ADMIN_PIN only if optimize_route is needed.
 
 import readline from "node:readline";
 
 const API_URL = (process.env.WAFFIRHA_API_URL || "http://localhost:3000").replace(/\/$/, "");
-const API_KEY = process.env.WAFFIRHA_API_KEY || "";
+const ADMIN_ID = process.env.WAFFIRHA_ADMIN_ID || "ADMIN-01";
+const ADMIN_PIN = process.env.WAFFIRHA_ADMIN_PIN || "";
 
 const TOOLS = [
   {
@@ -35,44 +36,44 @@ const TOOLS = [
   },
   {
     name: "optimize_route",
-    description: "Trigger CVRP-S route optimization for eligible bins.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        waste_stream: {
-          type: "string",
-          description: "Optional waste stream filter (e.g. general, recyclables, organics).",
-        },
-      },
-    },
+    description: "Plan routes for every bin that needs collection. Replaces the active routes. Needs WAFFIRHA_ADMIN_PIN.",
+    inputSchema: { type: "object", properties: {} },
   },
 ];
 
-async function apiRequest(path, options = {}) {
-  const headers = { "Content-Type": "application/json", ...options.headers };
-  if (API_KEY) headers["Authorization"] = `Bearer ${API_KEY}`;
-
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+// The API uses a login cookie and a same-origin check, so this client logs in like a browser does.
+let cookie = "";
+async function apiRequest(path, body) {
+  const headers = { "Content-Type": "application/json" };
+  if (body) Object.assign(headers, { Origin: new URL(API_URL).origin, "X-Requested-With": "Waffirha" });
+  if (cookie) headers.Cookie = cookie;
+  const res = await fetch(`${API_URL}/api/v1${path}`, { method: body ? "POST" : "GET", headers, body: body && JSON.stringify(body) });
   const text = await res.text();
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}: ${text}`);
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} ${res.statusText}: ${text}`), { status: res.status });
+  const set = res.headers.get("set-cookie");
+  if (set) cookie = set.split(";")[0];
   return text;
+}
+async function login() {
+  if (!ADMIN_PIN) throw new Error("optimize_route needs WAFFIRHA_ADMIN_PIN");
+  cookie = "";
+  await apiRequest("/auth/session", { actor_id: ADMIN_ID, pin: ADMIN_PIN });
 }
 
 async function callTool(name, args = {}) {
   if (name === "list_bins") {
-    const query = args.status && args.status !== "all" ? `?status=${encodeURIComponent(args.status)}` : "";
-    return await apiRequest(`/api/v1/bins${query}`);
+    const all = JSON.parse(await apiRequest("/containers")).containers;
+    const keep = { overflow: (c) => c.condition_state === "POSSIBLE_OVERFLOW", due: (c) => c.collection_required, ok: (c) => !c.collection_required }[args.status] ?? (() => true);
+    return JSON.stringify({ containers: all.filter(keep) });
   }
   if (name === "get_bin") {
     if (!args.bin_id) throw new Error("bin_id is required");
-    return await apiRequest(`/api/v1/bins/${encodeURIComponent(args.bin_id)}`);
+    return await apiRequest(`/containers/${encodeURIComponent(args.bin_id)}`);
   }
   if (name === "optimize_route") {
-    const body = args.waste_stream ? { waste_stream: args.waste_stream } : {};
-    return await apiRequest("/api/v1/routes/optimize", {
-      method: "POST",
-      body: JSON.stringify(body),
-    });
+    if (!cookie) await login();
+    try { return await apiRequest("/routes/optimize", {}); }
+    catch (err) { if (err.status !== 401) throw err; await login(); return await apiRequest("/routes/optimize", {}); }
   }
   throw new Error(`Unknown tool: ${name}`);
 }
@@ -92,7 +93,7 @@ async function handle(msg) {
         result: {
           protocolVersion: msg.params?.protocolVersion || "2024-11-05",
           capabilities: { tools: {} },
-          serverInfo: { name: "waffirha-mcp", version: "0.1.0" },
+          serverInfo: { name: "waffirha-mcp", version: "1.0.0" },
         },
       });
     }

@@ -4,7 +4,7 @@
 **Owner:** Claude  
 **Supporting Agent:** Antigravity  
 **Priority:** MEDIUM  
-**Status:** READY  
+**Status:** REVIEW  
 **Created:** `2026-12-26`  
 **Contract Version:** Target Baseline `v1.0.0` *(use `CLAUDE/TASK-001` & `TASK-002` from the same run)*  
 **Dependencies:**  
@@ -60,15 +60,15 @@ Model realistic Amman schedules (university cafeteria lunch organic spikes 12:00
 
 ## 9. Handover
 *(Report all 9 fields before setting status to `REVIEW`. Never claim a test passed if not executed; never claim hardware was tested if only simulated data was used.)*
-1. **Task ID and final status:**
-2. **Exact files created, modified, or deleted:**
-3. **GitHub branch and commit hash:**
-4. **Specification or contract version used:**
-5. **Tests executed and their actual results:**
-6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):**
-7. **Known limitations and unresolved issues:**
-8. **External dependencies and configuration required:**
-9. **Remaining work and recommended next task:**
+1. **Task ID and final status:** `CLAUDE/TASK-004`: `REVIEW`
+2. **Exact files created, modified, or deleted:** `specs/amman-demo-dataset.md`, `specs/roi-sensitivity-matrix.md`, `scripts/generate-specs.ts`, `server/db/seedData.ts`, `server/simulator/profiles.ts`
+3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `bb8f103`
+4. **Specification or contract version used:** `v1.0.0`
+5. **Tests executed and their actual results:** All rows load under the database constraints. All 22 ROI rows were recalculated independently and match. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
+6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 3 passed. Graceful 1 passed. The Ramadan preset is documented only.
+7. **Known limitations and unresolved issues:** All coordinates are `PLACEHOLDER_VERIFY_ON_OSM_DAY1`. The light van's worst case pays back only after 189 months. Do not pitch the best case as typical.
+8. **External dependencies and configuration required:** none
+9. **Remaining work and recommended next task:** Check all 18 pins on a map
 
 ## 10. Final Review
 *(Reserved for Antigravity — do not edit.)*

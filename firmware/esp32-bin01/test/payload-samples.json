@@ -1,0 +1,6 @@
+[
+{"device_id":"ESP32-BIN01-A","seq":1042,"raw_distance_mm":230,"weight_kg":0.420,"rssi_dbm":-58,"uptime_s":4168,"free_heap_bytes":241320,"sensor_status":{"tof":"OK","loadcell":"OK"}},
+{"device_id":"ESP32-BIN01-A","seq":1042,"raw_distance_mm":null,"weight_kg":0.420,"rssi_dbm":-58,"uptime_s":4168,"free_heap_bytes":241320,"sensor_status":{"tof":"TOF_TIMEOUT","loadcell":"OK"}},
+{"device_id":"ESP32-BIN01-A","seq":1042,"raw_distance_mm":null,"weight_kg":null,"rssi_dbm":-58,"uptime_s":4168,"free_heap_bytes":241320,"sensor_status":{"tof":"TOF_OUT_OF_RANGE","loadcell":"HX711_TIMEOUT"}},
+{"device_id":"ESP32-BIN01-A","seq":4294967295,"raw_distance_mm":230,"weight_kg":-50.000,"rssi_dbm":-58,"uptime_s":4294967295,"free_heap_bytes":241320,"sensor_status":{"tof":"OK","loadcell":"OK"}}
+]

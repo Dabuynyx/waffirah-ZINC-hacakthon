@@ -1,0 +1,10 @@
+{
+  "name": "Waffirha Driver | وفّرها",
+  "short_name": "Waffirha",
+  "start_url": "/driver",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#06281e",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -106,15 +106,15 @@ Every task explicitly separates:
 
 | Task ID | Description | Owner | Supporting | Priority | Status | Dependencies (`Dev` / `Int` / `Deploy`) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| [`CLAUDE/TASK-001`](./CLAUDE/TASK-001.md) | `v1.0.0` PostgreSQL DDL, OpenAPI 3.1, Cookie/CSRF/Security Spec & 10-State Hysteresis | **Claude** | — | CRITICAL | `READY` | Proceed directly (continuous run 1/9) |
-| [`CLAUDE/TASK-002`](./CLAUDE/TASK-002.md) | Waste-Segregated `ORS VROOM` + `CACHED_2OPT`, Hard Validator, Polyline Caching & Fixtures | **Claude** | — | CRITICAL | `READY` | After `TASK-001` in same run (2/9) |
-| [`CLAUDE/TASK-003`](./CLAUDE/TASK-003.md) | Flexible ESP32 Sensor-Abstraction, Signal Processing, Calibration & Ring-Buffer Spec | **Claude** | — | HIGH | `READY` | After `TASK-001` in same run (3/9) |
-| [`CLAUDE/TASK-004`](./CLAUDE/TASK-004.md) | 18-Container Amman Demo Dataset, Diurnal Fill Curves & ROI Sensitivity Audit | **Claude** | — | MEDIUM | `READY` | After `TASK-002` in same run (4/9) |
-| [`CLAUDE/TASK-005`](./CLAUDE/TASK-005.md) | Core Backend, PG 15+ Migrations, Security/CSRF/Cookie Auth, Telemetry, 10-State & Simulator | **Claude** | — | CRITICAL | `READY` | After `TASK-001` in same run (5/9) — no Replit wait |
-| [`CLAUDE/TASK-006`](./CLAUDE/TASK-006.md) | Multi-Waste Routing (`ORS VROOM` + `CACHED_2OPT` + Hard Rejection) & Jordan ROI/CO₂ Engine | **Claude** | — | CRITICAL | `READY` | After `TASK-005` in same run (6/9) — `CACHED_2OPT` works without `ORS_API_KEY` |
-| [`CLAUDE/TASK-007`](./CLAUDE/TASK-007.md) | Pluggable ESP32 Firmware (`IFillSensor`/`IWeightSensor`, Sim Mode & Ring Buffer) | **Claude** | — | HIGH | `READY` | After `TASK-003` in same run (7/9) — host/sim mode needs no hardware |
-| [`CLAUDE/TASK-008`](./CLAUDE/TASK-008.md) | Frontend Core: Manager Dashboard, Leaflet Map, Cookie SSE Client (+ CSRF) & `/driver` PWA | **Claude** | — | CRITICAL | `READY` | After `TASK-005`/`006` in same run (8/9) |
-| [`CLAUDE/TASK-009`](./CLAUDE/TASK-009.md) | `ETA_full` Linear-Regression Forecasting & Hardening / Bug Fixes | **Claude** | — | MEDIUM | `READY` | After `TASK-008` in same run (9/9) — no Day 10 wait |
+| [`CLAUDE/TASK-001`](./CLAUDE/TASK-001.md) | `v1.0.0` PostgreSQL DDL, OpenAPI 3.1, Cookie/CSRF/Security Spec & 10-State Hysteresis | **Claude** | — | CRITICAL | `REVIEW` | Proceed directly (continuous run 1/9) |
+| [`CLAUDE/TASK-002`](./CLAUDE/TASK-002.md) | Waste-Segregated `ORS VROOM` + `CACHED_2OPT`, Hard Validator, Polyline Caching & Fixtures | **Claude** | — | CRITICAL | `REVIEW` | After `TASK-001` in same run (2/9) |
+| [`CLAUDE/TASK-003`](./CLAUDE/TASK-003.md) | Flexible ESP32 Sensor-Abstraction, Signal Processing, Calibration & Ring-Buffer Spec | **Claude** | — | HIGH | `REVIEW` | After `TASK-001` in same run (3/9) |
+| [`CLAUDE/TASK-004`](./CLAUDE/TASK-004.md) | 18-Container Amman Demo Dataset, Diurnal Fill Curves & ROI Sensitivity Audit | **Claude** | — | MEDIUM | `REVIEW` | After `TASK-002` in same run (4/9) |
+| [`CLAUDE/TASK-005`](./CLAUDE/TASK-005.md) | Core Backend, PG 15+ Migrations, Security/CSRF/Cookie Auth, Telemetry, 10-State & Simulator | **Claude** | — | CRITICAL | `REVIEW` | After `TASK-001` in same run (5/9) — no Replit wait |
+| [`CLAUDE/TASK-006`](./CLAUDE/TASK-006.md) | Multi-Waste Routing (`ORS VROOM` + `CACHED_2OPT` + Hard Rejection) & Jordan ROI/CO₂ Engine | **Claude** | — | CRITICAL | `REVIEW` | After `TASK-005` in same run (6/9) — `CACHED_2OPT` works without `ORS_API_KEY` |
+| [`CLAUDE/TASK-007`](./CLAUDE/TASK-007.md) | Pluggable ESP32 Firmware (`IFillSensor`/`IWeightSensor`, Sim Mode & Ring Buffer) | **Claude** | — | HIGH | `REVIEW` | After `TASK-003` in same run (7/9) — host/sim mode needs no hardware |
+| [`CLAUDE/TASK-008`](./CLAUDE/TASK-008.md) | Frontend Core: Manager Dashboard, Leaflet Map, Cookie SSE Client (+ CSRF) & `/driver` PWA | **Claude** | — | CRITICAL | `REVIEW` | After `TASK-005`/`006` in same run (8/9) |
+| [`CLAUDE/TASK-009`](./CLAUDE/TASK-009.md) | `ETA_full` Linear-Regression Forecasting & Hardening / Bug Fixes | **Claude** | — | MEDIUM | `REVIEW` | After `TASK-008` in same run (9/9) — no Day 10 wait |
 | [`REPLIT/TASK-001`](./REPLIT/TASK-001.md) | Replit Environment Bootstrap, Managed PostgreSQL, Secrets & GitHub Sync | **Replit** | Antigravity | CRITICAL | `BLOCKED` | **Dev:** Day 1 *(parallel w/ `CLAUDE/TASK-005`)* · **Int:** Approved `v1.0.0` keys · **Deploy:** `Reserved VM` credits |
 | [`REPLIT/TASK-002`](./REPLIT/TASK-002.md) | `Reserved VM` Publishing, DB Migration Parity, CSRF/Cookie/SSE Live Integration Test | **Replit** | Claude | CRITICAL | `BLOCKED` | **Dev:** `REPLIT/TASK-001` + `CLAUDE/TASK-005` + `CLAUDE/TASK-008` |
 | [`REPLIT/TASK-003`](./REPLIT/TASK-003.md) | Visual Refinement, Bilingual EN/AR Mobile UI Polish & Independent UX Review | **Replit** | Claude | HIGH | `BLOCKED` | **Dev:** `CLAUDE/TASK-006` + `CLAUDE/TASK-008` + `REPLIT/TASK-002` |
@@ -125,7 +125,7 @@ Every task explicitly separates:
 
 ## 7. Live Status Board
 
-- **Ready Now (1-Day Continuous Run):** `CLAUDE/TASK-001` through `CLAUDE/TASK-009` — **ALL `READY`**, execute continuously in order without stopping.
+- **In Review:** `CLAUDE/TASK-001` through `CLAUDE/TASK-009` on `claude/full-build-v1`. See [`CLAUDE/HANDOVER.md`](./CLAUDE/HANDOVER.md).
 - **In Progress:** *None yet*
 - **Optional Post-Build (Replit Hosting & Polish):** `REPLIT/TASK-001`–`004`
 - **Emergency Only:** `GEMINI/EMERGENCY-TASKS`
