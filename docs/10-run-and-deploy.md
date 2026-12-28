@@ -49,6 +49,7 @@ Tables and demo data are created on start. Restarting never adds duplicates or r
 - `/healthz` returns `{"ok":true}`.
 - `/` and `/driver` open, and the header says **Live updates**.
 - Log in. In the browser tools, `waffirha_session` must be `HttpOnly`, `Secure` and `SameSite=Lax`.
+- Test login in a full browser tab. The preview inside the Replit editor is a frame, and browsers do not send this cookie there.
 - If login returns `CSRF_REJECTED`, set `PUBLIC_ORIGIN` to the exact public address.
 
 ## Back up and restore

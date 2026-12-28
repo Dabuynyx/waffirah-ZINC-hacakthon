@@ -1,15 +1,12 @@
 modules = ["nodejs-22", "postgresql-16"]
 run = "npm run dev"
 
+# Public port 80 goes to 5173: the Vite server in development, the built app when published.
 [[ports]]
 localPort = 5173
 externalPort = 80
 
-[[ports]]
-localPort = 3000
-externalPort = 3000
-
 [deployment]
 deploymentTarget = "vm"
 build = ["sh", "-c", "npm ci --include=dev && npm run build"]
-run = ["sh", "-c", "NODE_ENV=production npm start"]
+run = ["sh", "-c", "PORT=5173 NODE_ENV=production npm start"]
