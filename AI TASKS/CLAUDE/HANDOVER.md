@@ -4,7 +4,7 @@
 2. **Files:** see section 9 of each task. Existing files changed: `.gitignore`, `AI TASKS/README.md`, `mcp/server.mjs`, `mcp/README.md` and the task files. `.gitattributes` is new and fixes line endings, because a Windows checkout broke one test file. Nothing was deleted. The MCP helper called endpoints that were never in the contract, so it now uses the real ones.
 3. **Branch and commit:** `claude/full-build-v1`, code at `bb8f103`. Not merged into `main`.
 4. **Contract:** `v1.0.0`
-5. **Tests:** `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10. Clean Linux copy (`node:22-slim`): typecheck, build and 156 of 156 tests passed at `9dedcc3`. ESP32 host tests: 101 of 101. ESP32 compile: **not verified**. The toolchain download had not finished.
+5. **Tests:** `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10. Clean Linux copy (`node:22-slim`): typecheck, build and 156 of 156 tests passed at `9dedcc3`. ESP32 host tests: 101 of 101. ESP32 compile: all four sensor configurations build with PlatformIO at `43c0494` (flash 73% at most, RAM 15%). The first attempt failed on a missing include, now fixed.
 6. **Acceptance:** listed per task. Open items are in point 7.
 7. **Not verified:**
    - real ESP32, sensors and load cell
