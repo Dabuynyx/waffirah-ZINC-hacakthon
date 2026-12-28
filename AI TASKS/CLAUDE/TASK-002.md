@@ -85,7 +85,7 @@ Keep the post-solve validator spec language-agnostic and crystal clear (pure pre
 2. **Exact files created, modified, or deleted:** `specs/routing-cvrp-fallback.md`, `specs/polyline-caching-strategy.md`, `specs/routing-test-fixtures.json`, `data/amman-sites.json`, `data/amman-road-cache.json`, `scripts/build-road-cache.mjs`
 3. **GitHub branch and commit hash:** `claude/full-build-v1`, code at `8be3ae0`
 4. **Specification or contract version used:** `v1.0.0`
-5. **Tests executed and their actual results:** All 11 fixtures pass, including the rejection traps. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. The first 156 also passed in a Replit workspace against its PostgreSQL 16.10.
+5. **Tests executed and their actual results:** All 11 fixtures pass, including the rejection traps. `npm run typecheck`: 0 errors. `npm test`: 158 of 158 passed in 14 files, against a real temporary PostgreSQL. All 158 also passed in a Replit workspace against its PostgreSQL 16.10.
 6. **Acceptance criteria passed and failed (Must-Pass / Graceful-Degradation / Optional):** Must-Pass 1 to 5 passed. Graceful 1 and 2 passed.
 7. **Known limitations and unresolved issues:** The committed road cache comes from the public OSRM server over OpenStreetMap, not from ORS, because there is no ORS key. `scripts/precache-ors.ts` can replace it and has not been run.
 8. **External dependencies and configuration required:** optional `ORS_API_KEY`
